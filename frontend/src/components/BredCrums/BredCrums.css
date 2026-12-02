@@ -1,0 +1,54 @@
+.bredcrums {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 28px;
+    padding-bottom: 8px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.bredcrums a {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    margin-left: -12px;
+    border-radius: var(--radius-pill);
+    transition: color 0.2s, background 0.2s;
+}
+
+.bredcrums a:hover {
+    color: var(--brand);
+    background: rgba(var(--brand-rgb), 0.08);
+}
+
+/* only the first link sits flush with the page edge */
+.bredcrums a ~ a {
+    margin-left: 0;
+}
+
+.bredcrums-sep {
+    flex-shrink: 0;
+    color: var(--color-text-faint);
+}
+
+/* current page: soft blue pill, cut off with … when the name is long */
+.bredcrums span[aria-current] {
+    min-width: 0;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(var(--brand-rgb), 0.1);
+    color: var(--brand);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+    .bredcrums {
+        padding-top: 20px;
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,687 @@
+/* =========================================================
+   AdminTables.css (restyled, replaces the old file).
+   Relies on the --a-* tokens from admin.css and the pl-* classes
+   from ProductList.css (toolbar, card, table, pagination).
+   ========================================================= */
+
+.tb-summary {
+  margin: 0 0 0 auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--a-muted);
+}
+
+/* ---------- status tabs ---------- */
+.od-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--a-border);
+}
+.od-tabs button {
+  padding: 8px 16px;
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  background: var(--a-surface);
+  color: var(--a-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.od-tabs button span { margin-left: 4px; color: var(--a-faint); }
+.od-tabs button:hover { border-color: var(--a-primary); color: var(--a-primary); }
+
+/* tabs that need your attention (to verify / to refund) */
+.od-tabs button.attn {
+  background: #fff4e0;
+  border-color: #fcd9a0;
+  color: #b26a00;
+}
+.od-tabs button.attn span { color: #b26a00; }
+
+.od-tabs button.active {
+  background: var(--a-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
+}
+.od-tabs button.active span { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- table cells ---------- */
+.od-id { font-weight: 700; white-space: nowrap; }
+.od-muted { color: var(--a-muted); white-space: nowrap; }
+
+.od-customer { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+/* small avatar (shared by the orders and users tables) */
+.av {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--a-grad);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.od-customer strong { display: block; font-size: 14px; font-weight: 700; }
+.od-customer small { display: block; color: var(--a-muted); font-size: 12px; }
+
+.od-total { white-space: nowrap; }
+.od-total strong { display: block; font-weight: 700; }
+.od-total small { color: #15803d; font-size: 12px; font-weight: 600; }
+
+.od-pay { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
+.od-pay > span { color: var(--a-muted); font-size: 12.5px; }
+
+/* payment state pills (used in the table and in the details dialog) */
+.od-pay em,
+.od-pay-st {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+.od-pay-paid     { background: #22c55e1f; color: #15803d; }
+.od-pay-pending  { background: #fff4e0; color: #b26a00; }
+.od-pay-failed   { background: #fde8e8; color: #b42318; }
+.od-pay-due      { background: #fde8e8; color: #b42318; }
+.od-pay-refunded { background: #0ea5e91f; color: #0284c7; }
+
+/* ---------- order status select ---------- */
+.order-status {
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.order-status:disabled { opacity: 0.8; cursor: not-allowed; }
+
+/* same palette as the dashboard donut */
+.os-placed       { background: #6366f11f; color: #4f46e5; }
+.os-in-progress  { background: #f59e0b1f; color: #b26a00; }
+.os-shipped      { background: #0ea5e91f; color: #0284c7; }
+.os-delivered    { background: #22c55e1f; color: #15803d; }
+.os-cancelled    { background: #ef44441f; color: #dc2626; }
+
+.od-status-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.od-status-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- action buttons ---------- */
+.od-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.od-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.od-btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+.od-btn-sm { height: 32px; padding: 0 14px; font-size: 12px; }
+
+.od-btn-ok {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(34, 197, 94, 0.28);
+}
+.od-btn-no {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+.od-btn-no:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+.od-btn-refund {
+  background: var(--a-grad);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
+}
+.od-btn-ghost {
+  background: var(--a-surface);
+  border-color: var(--a-border);
+  color: var(--a-muted);
+}
+.od-btn-ghost:hover:not(:disabled) { border-color: var(--a-primary); color: var(--a-primary); }
+
+/* ---------- details dialog ---------- */
+.od-modal { max-width: 660px; }
+
+.od-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 28px 4px 0;
+}
+.od-modal-head h2 { margin: 0; }
+.od-modal-head > div > span { color: var(--a-muted); font-size: 13px; }
+
+.od-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.order-item img { border: 1px solid var(--a-border); }
+.order-item small { color: var(--a-muted); font-size: 12.5px; }
+
+.od-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--a-bg);
+  border-radius: 14px;
+  font-size: 14px;
+}
+.od-summary > div { display: flex; justify-content: space-between; }
+.od-save { color: #15803d; font-weight: 600; }
+.od-grand {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--a-border);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.od-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.od-small { color: var(--a-muted); font-size: 12.5px; }
+
+/* ---------- bank transfer box ---------- */
+.od-verify {
+  margin: 20px 0 4px;
+  padding: 16px 18px;
+  background: var(--a-primary-soft);
+  border-radius: 16px;
+}
+.od-verify h4 { margin-top: 0; }
+
+.od-ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 14px;
+}
+.od-ref span { color: var(--a-muted); font-size: 12.5px; }
+.od-ref code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.od-copy {
+  margin-left: auto;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--a-primary-soft);
+  color: var(--a-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.od-copy:hover { background: rgba(var(--a-rgb), 0.18); }
+
+.od-verify-hint { margin: 12px 0 0; color: var(--a-muted); font-size: 13px; line-height: 1.5; }
+.od-verify-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  background: #fff4e0;
+  border-radius: 12px;
+  color: #92560a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.od-verify-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.od-reject { margin-top: 12px; }
+
+.od-status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.od-status-row small { color: var(--a-muted); }
+
+/* ---------- small dialog from the table buttons ---------- */
+.od-quick-overlay { z-index: 1100; }
+.od-quick { max-width: 460px; }
+.od-quick h2 { margin: 0 0 6px; }
+.od-quick-lead { margin: 0 0 16px !important; color: var(--a-muted); font-size: 14px; line-height: 1.55; }
+
+.od-field {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.od-quick input[type="text"],
+.od-reject input {
+  width: 100%;
+  height: 42px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+.od-quick input[type="text"]:focus,
+.od-reject input:focus {
+  outline: none;
+  border-color: var(--a-primary);
+  box-shadow: 0 0 0 3px var(--a-primary-ring);
+}
+
+.od-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.od-check input { width: 18px; height: 18px; accent-color: var(--a-primary); }
+
+.od-quick .od-verify-actions .od-btn { flex: 1; }
+
+.refund-label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 700; }
+
+.od-verify input[type="text"] {
+  width: 100%;
+  height: 42px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+.od-verify input[type="text"]:focus {
+  outline: none;
+  border-color: var(--a-primary);
+  box-shadow: 0 0 0 3px var(--a-primary-ring);
+}
+.od-verify input:disabled,
+.od-quick input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* the open list of options stays readable */
+.order-status option { background: #fff; color: var(--a-text); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 700px) {
+  .tb-summary { margin-left: 0; flex-basis: 100%; }
+  .od-two { grid-template-columns: 1fr; }
+  .od-modal-head { flex-direction: column; }
+  .od-tabs { padding: 12px 14px; }
+}/* =========================================================
+   AdminTables.css (restyled, replaces the old file).
+   Relies on the --a-* tokens from admin.css and the pl-* classes
+   from ProductList.css (toolbar, card, table, pagination).
+   ========================================================= */
+
+.tb-summary {
+  margin: 0 0 0 auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--a-muted);
+}
+
+/* ---------- status tabs ---------- */
+.od-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--a-border);
+}
+.od-tabs button {
+  padding: 8px 16px;
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  background: var(--a-surface);
+  color: var(--a-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.od-tabs button span { margin-left: 4px; color: var(--a-faint); }
+.od-tabs button:hover { border-color: var(--a-primary); color: var(--a-primary); }
+
+/* tabs that need your attention (to verify / to refund) */
+.od-tabs button.attn {
+  background: #fff4e0;
+  border-color: #fcd9a0;
+  color: #b26a00;
+}
+.od-tabs button.attn span { color: #b26a00; }
+
+.od-tabs button.active {
+  background: var(--a-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
+}
+.od-tabs button.active span { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- table cells ---------- */
+.od-id { font-weight: 700; white-space: nowrap; }
+.od-muted { color: var(--a-muted); white-space: nowrap; }
+
+.od-customer { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+/* small avatar (shared by the orders and users tables) */
+.av {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--a-grad);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.od-customer strong { display: block; font-size: 14px; font-weight: 700; }
+.od-customer small { display: block; color: var(--a-muted); font-size: 12px; }
+
+.od-total { white-space: nowrap; }
+.od-total strong { display: block; font-weight: 700; }
+.od-total small { color: #15803d; font-size: 12px; font-weight: 600; }
+
+.od-pay { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
+.od-pay > span { color: var(--a-muted); font-size: 12.5px; }
+
+/* payment state pills (used in the table and in the details dialog) */
+.od-pay em,
+.od-pay-st {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+.od-pay-paid     { background: #22c55e1f; color: #15803d; }
+.od-pay-pending  { background: #fff4e0; color: #b26a00; }
+.od-pay-failed   { background: #fde8e8; color: #b42318; }
+.od-pay-due      { background: #fde8e8; color: #b42318; }
+.od-pay-refunded { background: #0ea5e91f; color: #0284c7; }
+
+/* ---------- order status select ---------- */
+.order-status {
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.order-status:disabled { opacity: 0.8; cursor: not-allowed; }
+
+/* same palette as the dashboard donut */
+.os-placed       { background: #6366f11f; color: #4f46e5; }
+.os-in-progress  { background: #f59e0b1f; color: #b26a00; }
+.os-shipped      { background: #0ea5e91f; color: #0284c7; }
+.os-delivered    { background: #22c55e1f; color: #15803d; }
+.os-cancelled    { background: #ef44441f; color: #dc2626; }
+
+.od-status-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.od-status-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- action buttons ---------- */
+.od-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.od-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.od-btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+.od-btn-sm { height: 32px; padding: 0 14px; font-size: 12px; }
+
+.od-btn-ok {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(34, 197, 94, 0.28);
+}
+.od-btn-no {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+.od-btn-no:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+.od-btn-refund {
+  background: var(--a-grad);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
+}
+.od-btn-ghost {
+  background: var(--a-surface);
+  border-color: var(--a-border);
+  color: var(--a-muted);
+}
+.od-btn-ghost:hover:not(:disabled) { border-color: var(--a-primary); color: var(--a-primary); }
+
+/* ---------- details dialog ---------- */
+.od-modal { max-width: 660px; }
+
+.od-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 28px 4px 0;
+}
+.od-modal-head h2 { margin: 0; }
+.od-modal-head > div > span { color: var(--a-muted); font-size: 13px; }
+
+.od-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.order-item img { border: 1px solid var(--a-border); }
+.order-item small { color: var(--a-muted); font-size: 12.5px; }
+
+.od-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--a-bg);
+  border-radius: 14px;
+  font-size: 14px;
+}
+.od-summary > div { display: flex; justify-content: space-between; }
+.od-save { color: #15803d; font-weight: 600; }
+.od-grand {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--a-border);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.od-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.od-small { color: var(--a-muted); font-size: 12.5px; }
+
+/* ---------- bank transfer box ---------- */
+.od-verify {
+  margin: 20px 0 4px;
+  padding: 16px 18px;
+  background: var(--a-primary-soft);
+  border-radius: 16px;
+}
+.od-verify h4 { margin-top: 0; }
+
+.od-ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 14px;
+}
+.od-ref span { color: var(--a-muted); font-size: 12.5px; }
+.od-ref code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.od-copy {
+  margin-left: auto;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--a-primary-soft);
+  color: var(--a-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.od-copy:hover { background: rgba(var(--a-rgb), 0.18); }
+
+.od-verify-hint { margin: 12px 0 0; color: var(--a-muted); font-size: 13px; line-height: 1.5; }
+.od-verify-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  background: #fff4e0;
+  border-radius: 12px;
+  color: #92560a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.od-verify-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.od-reject { margin-top: 12px; }
+
+.od-status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.od-status-row small { color: var(--a-muted); }
+
+/* ---------- small dialog from the table buttons ---------- */
+.od-quick-overlay { z-index: 1100; }
+.od-quick { max-width: 460px; }
+.od-quick h2 { margin: 0 0 6px; }
+.od-quick-lead { margin: 0 0 16px !important; color: var(--a-muted); font-size: 14px; line-height: 1.55; }
+
+.od-field {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.od-quick input[type="text"],
+.od-reject input {
+  width: 100%;
+  height: 42px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+.od-quick input[type="text"]:focus,
+.od-reject input:focus {
+  outline: none;
+  border-color: var(--a-primary);
+  box-shadow: 0 0 0 3px var(--a-primary-ring);
+}
+
+.od-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.od-check input { width: 18px; height: 18px; accent-color: var(--a-primary); }
+
+.od-quick .od-verify-actions .od-btn { flex: 1; }
+
+.refund-label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 700; }
+
+.od-verify input[type="text"] {
+  width: 100%;
+  height: 42px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+.od-verify input[type="text"]:focus {
+  outline: none;
+  border-color: var(--a-primary);
+  box-shadow: 0 0 0 3px var(--a-primary-ring);
+}
+.od-verify input:disabled,
+.od-quick input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* the open list of options stays readable */
+.order-status option { background: #fff; color: var(--a-text); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 700px) {
+  .tb-summary { margin-left: 0; flex-basis: 100%; }
+  .od-two { grid-template-columns: 1fr; }
+  .od-modal-head { flex-direction: column; }
+  .od-tabs { padding: 12px 14px; }
+}

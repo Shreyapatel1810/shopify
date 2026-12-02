@@ -1,0 +1,263 @@
+/* ---------- toolbar ---------- */
+.pl-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pl-search {
+  position: relative;
+  flex: 1;
+  max-width: 380px;
+  color: var(--a-faint);
+}
+.pl-search svg {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.pl-search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 18px 0 42px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pl-search input:focus {
+  outline: none;
+  border-color: var(--a-primary);
+  box-shadow: 0 0 0 3px var(--a-primary-ring);
+}
+
+.pl-select {
+  height: 44px;
+  padding: 0 38px 0 18px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pl-select:focus {
+  outline: none;
+  border-color: var(--a-primary);
+  box-shadow: 0 0 0 3px var(--a-primary-ring);
+}
+
+.pl-add {
+  margin-left: auto;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
+/* ---------- card + table ---------- */
+.pl-card {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-lg);
+  overflow: hidden;
+}
+
+/* the card draws the border, so the inner wrapper shouldn't */
+.pl-wrap {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 10px 0;
+}
+
+.pl-table th { padding: 14px 16px; }
+.pl-table td { padding: 14px 16px; }
+.pl-th-end { text-align: right !important; }
+
+.pl-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 230px;
+}
+.pl-product strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pl-thumb {
+  position: relative;
+  width: 46px;
+  height: 56px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--a-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 18px;
+}
+.pl-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.pl-thumb em {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  padding: 1px 6px;
+  background: rgba(15, 23, 42, 0.75);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.pl-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--a-primary-soft);
+  border-radius: 999px;
+  color: var(--a-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pl-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* stock as a soft pill, same look as the dashboard's low-stock list */
+.pl-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pl-stock::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.pl-stock-ok  { background: #22c55e1f; color: #15803d; }
+.pl-stock-ok::before  { background: #22c55e; }
+.pl-stock-low { background: #fff4e0; color: #b26a00; }
+.pl-stock-low::before { background: #f59e0b; }
+.pl-stock-out { background: #fde8e8; color: #b42318; }
+.pl-stock-out::before { background: #ef4444; }
+
+/* ---------- icon buttons ---------- */
+.pl-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.pl-icon-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--a-bg);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--a-muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.pl-icon-btn:hover {
+  background: var(--a-grad);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.pl-icon-del:hover {
+  background: var(--a-danger);
+  color: #fff;
+}
+
+/* ---------- footer + pagination ---------- */
+.pl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-top: 1px solid var(--a-border);
+  background: var(--a-hover);
+  color: var(--a-muted);
+  font-size: 13px;
+}
+
+.pl-pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pl-pages button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.pl-pages button:hover:not(:disabled):not(.active) {
+  border-color: var(--a-primary);
+  color: var(--a-primary);
+}
+.pl-pages button.active {
+  background: var(--a-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
+}
+.pl-pages button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pl-pages span { color: var(--a-faint); padding: 0 2px; }
+
+/* ---------- size chips ---------- */
+.pl-sizes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pl-size-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--a-bg);
+  color: var(--a-muted);
+  font-weight: 600;
+}
+.pl-chip-ok  { background: #22c55e1f; color: #15803d; }
+.pl-chip-low { background: #fff4e0; color: #b26a00; }
+.pl-chip-out { background: #fde8e8; color: #b42318; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 700px) {
+  .pl-toolbar { flex-wrap: wrap; }
+  .pl-search { max-width: none; flex-basis: 100%; }
+  .pl-select { flex: 1; }
+  .pl-add { margin-left: 0; }
+  .pl-foot { justify-content: center; }
+}

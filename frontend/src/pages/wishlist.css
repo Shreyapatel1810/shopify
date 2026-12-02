@@ -1,0 +1,110 @@
+/* longhand padding keeps the container's side gutter */
+.wishlist {
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+/* ---------- page header ---------- */
+.wishlist-head {
+  margin-bottom: 36px;
+}
+
+.wishlist h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.wishlist-bar {
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: 14px 0 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+
+.wishlist-head p {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.wishlist-head p strong {
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+/* ---------- product card ---------- */
+.wishlist-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 10px 14px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.wishlist-card:hover {
+  border-color: rgba(var(--brand-rgb), 0.35);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+/* ---------- empty / logged out ---------- */
+.wishlist-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 96px;
+  padding-bottom: 96px;
+  text-align: center;
+}
+
+.wishlist-empty h1 {
+  font-size: clamp(26px, 3.5vw, 34px);
+}
+
+.wishlist-empty p {
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+  max-width: 360px;
+}
+
+.wishlist-badge {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(var(--brand-rgb), 0.08);
+  color: var(--brand);
+  box-shadow: 0 0 0 10px rgba(var(--brand-rgb), 0.05);
+  margin-bottom: 10px;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .wishlist {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .wishlist-empty {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-card {
+    transition: none;
+  }
+  .wishlist-card:hover {
+    transform: none;
+  }
+}

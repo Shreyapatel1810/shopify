@@ -1,0 +1,167 @@
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer {
+    position: relative;
+    margin-top: auto;
+    background: var(--dark);
+    color: #9ca3af;
+    overflow: hidden;
+}
+
+/* gradient line on top that grows from the center */
+.footer-topline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--brand), var(--brand-2), transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+}
+.footer-in .footer-topline {
+    animation: footer-line 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    padding-top: 56px;
+    padding-bottom: 40px;
+}
+
+/* brand */
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+}
+.footer-logo svg { transition: transform 0.3s ease; }
+.footer-logo:hover svg { transform: rotate(-8deg) scale(1.08); }
+.footer-logo span {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+.footer-brand > p {
+    margin: 14px 0 20px;
+    max-width: 280px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.footer-social-icon { display: flex; gap: 10px; }
+.footer-icon-container {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.footer-icon-container:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 8px 18px rgba(var(--brand-rgb), 0.45);
+}
+.footer-icon-container img { height: 20px; }
+
+/* columns */
+.footer-col h3 {
+    position: relative;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+}
+.footer-col h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+.footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+}
+.footer-col a {
+    display: inline-block;
+    color: #9ca3af;
+    transition: color 0.2s, transform 0.2s;
+}
+.footer-col a:hover {
+    color: #fff;
+    transform: translateX(5px);
+}
+
+/* bottom bar */
+.footer-copyright {
+    padding: 18px var(--gutter, 16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 13px;
+}
+.footer-copyright p { margin: 0; }
+
+/* ---------- entrance animation ---------- */
+.footer-anim {
+    opacity: 0;
+    transform: translateY(28px);
+}
+.footer-in .footer-anim {
+    animation: footer-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--d, 0) * 0.12s + 0.15s);
+}
+
+/* social icons float gently after they appear */
+.footer-in .footer-icon-container {
+    animation:
+        footer-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        footer-bob 3.2s ease-in-out infinite;
+    animation-delay:
+        calc(var(--d, 0) * 0.12s + 0.15s),
+        calc(var(--d, 0) * 0.12s + 1.2s);
+}
+
+@keyframes footer-rise { to { opacity: 1; transform: none; } }
+@keyframes footer-line { to { transform: scaleX(1); } }
+@keyframes footer-bob {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-anim { opacity: 1; transform: none; animation: none !important; }
+    .footer-topline { transform: none; animation: none !important; }
+    .footer-in .footer-icon-container { animation: none !important; }
+}
+
+/* responsive */
+@media (max-width: 860px) {
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+    .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+    .footer-inner { padding-top: 40px; }
+}

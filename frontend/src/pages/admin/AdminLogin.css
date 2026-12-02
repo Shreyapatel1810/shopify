@@ -1,0 +1,284 @@
+* { box-sizing: border-box; }
+
+/* tokens (the login page sits outside .admin, so they are set here) */
+.al {
+  --al-primary: var(--brand, #4f6ef7);
+  --al-primary-2: var(--brand-2, #7c5cf5);
+  --al-rgb: var(--brand-rgb, 79, 110, 247);
+  --al-grad: linear-gradient(135deg, var(--al-primary), var(--al-primary-2));
+  --al-ring: rgba(var(--al-rgb), 0.18);
+  --al-bg: #e9edfa;
+  --al-border: var(--color-border, #e6eaf3);
+  --al-text: var(--dark, #0f172a);
+  --al-muted: #6b7280;
+  --al-nav: #0f1b3d;
+  --al-nav-2: #0a1230;
+
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  font-family: inherit;
+  color: var(--al-text);
+  background: var(--al-bg);
+}
+
+/* ---------- left: brand panel ---------- */
+.al-side {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px clamp(28px, 5vw, 72px);
+  background: linear-gradient(180deg, var(--al-nav) 0%, var(--al-nav-2) 100%);
+  color: #fff;
+}
+/* one soft glow in the brand colour */
+.al-side::after {
+  content: "";
+  position: absolute;
+  right: -140px;
+  bottom: -140px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: var(--al-grad);
+  opacity: 0.22;
+  filter: blur(70px);
+  pointer-events: none;
+}
+.al-side > * { position: relative; z-index: 1; }
+
+.al-brand { display: flex; align-items: center; gap: 12px; }
+.al-brand strong { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.al-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--al-grad);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(var(--al-rgb), 0.4);
+}
+
+.al-pitch { max-width: 480px; }
+.al-pitch h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.al-pitch > p {
+  margin: 16px 0 0;
+  color: #aab4d4;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.al-features {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.al-features li { display: flex; align-items: center; gap: 14px; }
+.al-feature-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c7d0f5;
+}
+.al-features strong { display: block; font-size: 14.5px; font-weight: 600; }
+.al-features small { display: block; margin-top: 2px; color: #8f9bc4; font-size: 13px; }
+
+.al-side-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #aab4d4;
+  font-size: 13px;
+}
+.al-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+}
+
+/* ---------- right: sign in ---------- */
+.al-main {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+}
+
+.al-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px;
+  background: #fff;
+  border: 1px solid var(--al-border);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+}
+
+.al-card-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: rgba(var(--al-rgb), 0.1);
+  color: var(--al-primary);
+}
+
+.al-card h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.al-sub {
+  margin: 6px 0 24px;
+  color: var(--al-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.al-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+}
+.al-error svg { flex-shrink: 0; }
+
+/* ---------- fields ---------- */
+.al-field { margin-bottom: 16px; }
+.al-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.al-input { position: relative; display: flex; align-items: center; }
+.al-input-icon {
+  position: absolute;
+  left: 18px;
+  display: flex;
+  color: #9ca3af;
+  pointer-events: none;
+}
+.al-input input {
+  width: 100%;
+  height: 50px;
+  padding: 0 18px 0 48px;
+  border: 1px solid var(--al-border);
+  border-radius: 999px;
+  background: #f6f8fe;
+  color: var(--al-text);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.al-input input.has-toggle { padding-right: 78px; }
+.al-input input::placeholder { color: #9ca3af; }
+.al-input input:focus {
+  outline: none;
+  border-color: var(--al-primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--al-ring);
+}
+.al-input:focus-within .al-input-icon { color: var(--al-primary); }
+
+.al-toggle {
+  position: absolute;
+  right: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--al-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.al-toggle:hover { background: rgba(var(--al-rgb), 0.1); }
+
+/* ---------- submit ---------- */
+.al-submit {
+  width: 100%;
+  height: 52px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--al-grad);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(var(--al-rgb), 0.3);
+  transition: transform 0.15s, opacity 0.2s;
+}
+.al-submit:hover:not(:disabled) { transform: translateY(-2px); }
+.al-submit:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+
+.al-foot {
+  margin: 22px 0 0;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+/* ---------- keyboard focus ---------- */
+.al button:focus-visible {
+  outline: 2px solid var(--al-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- tablet / mobile ---------- */
+@media (max-width: 900px) {
+  .al { grid-template-columns: 1fr; }
+
+  /* the brand panel becomes a compact banner */
+  .al-side { padding: 22px 24px; gap: 0; }
+  .al-pitch,
+  .al-side-foot { display: none; }
+
+  .al-main { align-items: start; padding: 28px 16px 40px; }
+  .al-card { padding: 28px 22px; border-radius: 20px; }
+  .al-card h2 { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al * { transition: none !important; }
+}

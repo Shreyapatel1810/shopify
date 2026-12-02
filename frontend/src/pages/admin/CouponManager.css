@@ -1,0 +1,132 @@
+/* the summary text pushes the add button to the right */
+.cp-add { margin-left: 0; }
+
+/* ---------- code ---------- */
+.cp-code-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 150px;
+}
+.cp-code-cell small {
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+/* ticket-style code pill, click to copy */
+.cp-code {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--a-primary-soft);
+  border: 1px dashed rgba(var(--a-rgb), 0.45);
+  border-radius: 999px;
+  color: var(--a-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.cp-code svg { opacity: 0.55; }
+.cp-code:hover {
+  background: rgba(var(--a-rgb), 0.16);
+  border-color: var(--a-primary);
+  transform: translateY(-1px);
+}
+.cp-code:hover svg { opacity: 1; }
+
+/* ---------- two-line cells ---------- */
+.cp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.cp-stack strong { font-size: 14px; font-weight: 700; }
+.cp-stack small  { font-size: 12.5px; color: var(--a-muted); }
+
+.cp-hint-warn { color: #b26a00 !important; font-weight: 700; }
+.cp-hint-bad  { color: #dc2626 !important; font-weight: 700; }
+.cp-hint-info { color: #4f46e5 !important; font-weight: 700; }
+
+/* ---------- usage bar ---------- */
+.cp-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 140px;
+  font-size: 13px;
+  color: var(--a-muted);
+  white-space: nowrap;
+}
+.cp-usage strong { color: var(--a-text); font-size: 14px; }
+
+.cp-bar {
+  height: 6px;
+  background: var(--a-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cp-bar i {
+  display: block;
+  height: 100%;
+  background: var(--a-grad);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.cp-bar i.full { background: #f59e0b; }
+
+/* ---------- status badge (same palette as the rest of the admin) ---------- */
+.cp-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.cp-badge-ok   { background: #22c55e1f; color: #15803d; }
+.cp-badge-warn { background: #fff4e0;   color: #b26a00; }
+.cp-badge-bad  { background: #fde8e8;   color: #b42318; }
+.cp-badge-info { background: #6366f11f; color: #4f46e5; }
+.cp-badge-off  { background: #f3f4f6;   color: #6b7280; }
+
+/* ---------- on / off switch ---------- */
+.cp-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  background: #d1d5db;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cp-switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  transition: transform 0.2s;
+}
+.cp-switch.on { background: var(--a-grad); }
+.cp-switch.on span { transform: translateX(20px); }
+.cp-switch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--a-primary-ring);
+}
+
+/* ---------- add / edit dialog ---------- */
+.modal-box .admin-form .admin-actions button { flex: 1; margin: 0; }
+
+@media (max-width: 700px) {
+  .cp-add { margin-left: auto; }
+}

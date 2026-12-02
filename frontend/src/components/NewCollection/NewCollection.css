@@ -1,0 +1,114 @@
+/* keeps the title from hiding under the sticky navbar when scrolled to */
+#new-collection { scroll-margin-top: 100px; }
+
+.new-collection {
+  padding-top: 72px;
+  padding-bottom: 88px;
+}
+
+/* ---------- section header ---------- */
+.nc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.nc-title h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.nc-bar {
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: 14px 0 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+
+.nc-title p {
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+
+.nc-viewall {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.nc-viewall:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.nc-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.nc-viewall:hover .nc-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- product card ---------- */
+.nc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 10px 14px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.nc-card:hover {
+  border-color: rgba(var(--brand-rgb), 0.35);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .new-collection {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .nc-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nc-title p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-card,
+  .nc-arrow {
+    transition: none;
+  }
+  .nc-card:hover,
+  .nc-viewall:hover .nc-arrow {
+    transform: none;
+  }
+}

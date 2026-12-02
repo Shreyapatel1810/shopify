@@ -1,0 +1,71 @@
+/* longhand padding keeps the container's side gutter */
+.relatedproducts {
+    padding-top: 48px;
+    padding-bottom: 80px;
+}
+
+/* ---------- section header ---------- */
+.rp-head {
+    margin-bottom: 36px;
+}
+
+.rp-head h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-text);
+}
+
+.rp-bar {
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin: 14px 0 12px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+
+.rp-head p {
+    font-size: 16px;
+    color: var(--color-text-muted);
+}
+
+/* ---------- product card ---------- */
+.rp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 10px 14px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.rp-card:hover {
+    border-color: rgba(var(--brand-rgb), 0.35);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+    .relatedproducts {
+        padding-top: 32px;
+        padding-bottom: 56px;
+    }
+
+    .rp-head p {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rp-card {
+        transition: none;
+    }
+    .rp-card:hover {
+        transform: none;
+    }
+}

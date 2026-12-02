@@ -1,0 +1,166 @@
+/* ---------- form shell ---------- */
+.admin-form {
+  max-width: 780px;
+  gap: 6px;
+  padding: 28px 30px;
+}
+.admin-form > label { margin-top: 10px; }
+.admin-form > label:first-child { margin-top: 0; }
+
+.admin-form select {
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.admin-form .row { gap: 16px; margin-top: 10px; }
+
+/* ---------- size-wise price & stock ---------- */
+.size-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--a-bg);
+  border: 1px dashed var(--a-border);
+  border-radius: var(--a-radius-lg);
+}
+
+.size-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr 38px;
+  gap: 10px;
+  align-items: center;
+}
+.size-row select,
+.size-row input { min-width: 0; }
+
+/* beat the generic ".admin-form button" gradient style */
+.admin-form .size-remove {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--a-surface);
+  color: var(--a-muted);
+  border: 1px solid var(--a-border);
+  border-radius: 50%;
+  box-shadow: none;
+  font-size: 13px;
+}
+.admin-form .size-remove:hover {
+  background: var(--a-danger);
+  border-color: var(--a-danger);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+
+.admin-form .size-add {
+  align-self: flex-start;
+  margin: 0;
+  padding: 9px 18px;
+  background: var(--a-surface);
+  color: var(--a-primary);
+  border: 1px dashed var(--a-primary);
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 13px;
+}
+.admin-form .size-add:hover {
+  background: var(--a-primary-soft);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- images ---------- */
+.preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.preview-item {
+  position: relative;
+  width: 96px;
+  height: 120px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--a-border);
+  background: var(--a-bg);
+}
+.admin .preview-row .preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+}
+.admin-form .img-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.7);
+  color: #fff;
+  border-radius: 50%;
+  box-shadow: none;
+  font-size: 11px;
+  line-height: 1;
+}
+.admin-form .img-remove:hover {
+  background: var(--a-danger);
+  transform: none;
+  box-shadow: none;
+}
+
+.admin-form input[type="file"] {
+  padding: 10px 12px;
+  background: var(--a-bg);
+  border-style: dashed;
+  font-size: 13px;
+  color: var(--a-muted);
+  cursor: pointer;
+}
+.admin-form input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 16px;
+  background: var(--a-grad);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-form input[type="file"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- actions ---------- */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--a-border);
+}
+.form-actions button { margin: 0; padding: 12px 24px; }
+.form-actions button[type="submit"] { flex: 1; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 600px) {
+  .admin-form { padding: 20px; }
+  .size-row { grid-template-columns: 1fr 1fr 38px; }
+  .size-row select { grid-column: 1 / -1; }
+  .size-row .size-remove { grid-column: 3; grid-row: 2; }
+  .form-actions { flex-direction: column-reverse; }
+}

@@ -1,0 +1,103 @@
+.cm-summary {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--a-muted);
+}
+
+/* ---------- table cells ---------- */
+.cm-category-image {
+  width: 60px;
+  height: 60px;
+  display: block;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--a-bg);
+  border: 1px solid var(--a-border);
+}
+
+.cm-slug {
+  display: inline-block;
+  padding: 3px 12px;
+  background: var(--a-bg);
+  border-radius: 999px;
+  color: var(--a-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+/* ---------- inline editing ---------- */
+.cm-edit-input {
+  width: 100%;
+  max-width: 240px;
+  height: 38px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  background: var(--a-surface);
+  border: 1px solid var(--a-primary);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--a-primary-ring);
+  color: var(--a-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+.cm-edit-input:focus { outline: none; }
+
+.cm-image-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cm-image-edit img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--a-border);
+}
+.cm-image-edit input {
+  max-width: 200px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--a-muted);
+}
+.cm-image-edit input::file-selector-button {
+  margin-right: 8px;
+  padding: 5px 12px;
+  background: var(--a-primary-soft);
+  color: var(--a-primary);
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* smaller text buttons used while editing a row */
+.cm-small {
+  height: 34px;
+  min-width: 60px;
+  padding: 0 14px;
+}
+
+/* ---------- add modal ---------- */
+.cm-modal { max-width: 440px; }
+.cm-modal h2 { margin-bottom: 16px; }
+
+.cm-modal .admin-actions { margin-top: 16px !important; }
+.cm-modal .admin-actions button { flex: 1; margin: 0; }
+
+.cm-preview { margin-top: 10px; }
+.cm-preview img {
+  width: 120px;
+  height: 120px;
+  display: block;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid var(--a-border);
+}
+
+@media (max-width: 700px) {
+  .cm-summary { flex: 1; }
+}

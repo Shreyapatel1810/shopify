@@ -1,0 +1,24 @@
+.info { padding-top: 32px; padding-bottom: 64px; }
+
+.info-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.info-tabs a {
+  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--color-border);
+  font-size: 13px; font-weight: 600; color: var(--color-text-muted); transition: all 0.2s;
+}
+.info-tabs a:hover { color: var(--brand); border-color: var(--brand); }
+.info-tabs a.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.info-body { max-width: 760px; }
+.info-body h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.02em; color: var(--dark); }
+.info-intro { margin: 8px 0 28px; font-size: 18px; color: var(--color-text-muted); }
+
+.info-body section { margin-bottom: 26px; }
+.info-body h2 { font-size: 20px; margin-bottom: 8px; color: var(--dark); }
+.info-body p { line-height: 1.7; color: #374151; }
+.info-body ul { padding-left: 20px; line-height: 1.9; color: #374151; }
+
+.info-note {
+  margin-top: 36px; padding: 16px 18px; border-radius: 12px;
+  background: rgba(var(--brand-rgb), 0.06);
+}
+.info-note a { color: var(--brand); font-weight: 600; }
