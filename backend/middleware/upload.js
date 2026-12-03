@@ -1,20 +1,32 @@
+
 import multer from "multer";
 import path from "path";
 import fs from "fs";
 
-fs.mkdirSync("uploads", { recursive: true });
+// Vercel allows temporary file storage inside /tmp
+const uploadDir = process.env.VERCEL
+  ? "/tmp/uploads"
+  : "uploads";
+
+fs.mkdirSync(uploadDir, { recursive: true });
 
 const storage = multer.diskStorage({
-  destination: "uploads/",
+  destination: (req, file, cb) => {
+    cb(null, uploadDir);
+  },
+
   filename: (req, file, cb) => {
-  const unique = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
-  cb(null, unique + path.extname(file.originalname));
-},
+    const unique = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
+    cb(null, unique + path.extname(file.originalname));
+  },
 });
 
 const fileFilter = (req, file, cb) => {
-  if (file.mimetype.startsWith("image/")) cb(null, true);
-  else cb(new Error("Only image files are allowed"));
+  if (file.mimetype.startsWith("image/")) {
+    cb(null, true);
+  } else {
+    cb(new Error("Only image files are allowed"));
+  }
 };
 
 const upload = multer({
