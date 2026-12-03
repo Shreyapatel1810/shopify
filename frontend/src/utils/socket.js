@@ -1,13 +1,22 @@
 import { io } from "socket.io-client";
 
-const SOCKET_URL = "http://localhost:5000"; 
+// Local dev me backend se connect hoga (PC aur phone dono par chalega).
+// Vercel (production) par serverless me live socket nahi chalta, isliye connect nahi karenge.
+const IS_DEV = import.meta.env.DEV;
+const SOCKET_URL = `http://${window.location.hostname}:5000`;
 
-const sockets = {}; 
+const sockets = {};
 
 export const connectSocket = (kind = "user") => {
   sockets[kind]?.disconnect();
   const token = localStorage.getItem(kind === "admin" ? "adminToken" : "token");
-  sockets[kind] = io(SOCKET_URL, { auth: { token } });
+
+  // Production me bhi socket object return hota hai (taaki socket.on(...) crash na kare),
+  // bas autoConnect off hai, to koi network request nahi jati.
+  sockets[kind] = io(SOCKET_URL, {
+    auth: { token },
+    autoConnect: IS_DEV,
+  });
   return sockets[kind];
 };
 
