@@ -2,40 +2,49 @@
 import Category from "../models/Category.js";
 import Product from "../models/Product.js";
 import slugify from "slugify";
-import fs from "fs";
-import path from "path";
 import { v2 as cloudinary } from "cloudinary";
 
 const makeSlug = (name) =>
   slugify(name, { lower: true, strict: true });
 
+// Cloudinary configuration
+const configureCloudinary = () => {
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+    secure: true,
+  });
+};
 
+// Get Cloudinary public ID from image URL
+const getPublicId = (image) => {
+  if (!image || !image.includes("res.cloudinary.com")) {
+    return null;
+  }
+
+  const match = image.match(
+    /\/upload\/(?:v\d+\/)?(.+)\.[a-z0-9]+$/i
+  );
+
+  return match ? match[1] : null;
+};
+
+// Delete Cloudinary image
 const deleteImageFile = async (image) => {
-  if (!image) return;
-  const images = Array.isArray(image) ? image : [image];
+  if (!image || typeof image !== "string") return;
 
-  for (const img of images) {
-    if (typeof img !== "string") continue;
+  try {
+    const publicId = getPublicId(image);
 
-    try {
-      if (img.startsWith("http")) {
-        // https://res.cloudinary.com/<cloud>/image/upload/v123/shopify/abc.jpg -> shopify/abc
-        const m = img.match(/\/upload\/(?:v\d+\/)?(.+)\.[a-z0-9]+$/i);
-        if (m && img.includes("res.cloudinary.com")) {
-          cloudinary.config({
-            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-            api_key: process.env.CLOUDINARY_API_KEY,
-            api_secret: process.env.CLOUDINARY_API_SECRET,
-          });
-          await cloudinary.uploader.destroy(m[1]);
-        }
-      } else {
-        const imagePath = path.join(process.cwd(), "uploads", path.basename(img));
-        if (fs.existsSync(imagePath)) fs.unlinkSync(imagePath);
-      }
-    } catch (e) {
-      console.error("delete image error:", e.message);
+    // Delete only Cloudinary images.
+    // Legacy local images are left untouched.
+    if (publicId) {
+      configureCloudinary();
+      await cloudinary.uploader.destroy(publicId);
     }
+  } catch (error) {
+    console.error("Delete image error:", error.message);
   }
 };
 
@@ -69,7 +78,9 @@ export const seedCategories = async () => {
 // GET ALL CATEGORIES
 export const getCategories = async (req, res) => {
   try {
-    const categories = await Category.find().sort({ createdAt: 1 });
+    const categories = await Category.find().sort({
+      createdAt: 1,
+    });
 
     res.json({
       success: true,
@@ -89,13 +100,15 @@ export const createCategory = async (req, res) => {
     const name = req.body.name?.trim();
 
     if (!name) {
+      if (req.file) await deleteImageFile(req.file.path);
+
       return res.status(400).json({
         success: false,
         message: "Category name is required",
       });
     }
 
-    if (!req.file) {
+    if (!req.file?.path) {
       return res.status(400).json({
         success: false,
         message: "Category image is required",
@@ -105,7 +118,7 @@ export const createCategory = async (req, res) => {
     const slug = makeSlug(name);
 
     if (!slug) {
-      deleteImageFile(`/uploads/${req.file.filename}`);
+      await deleteImageFile(req.file.path);
 
       return res.status(400).json({
         success: false,
@@ -116,7 +129,7 @@ export const createCategory = async (req, res) => {
     const existing = await Category.findOne({ slug });
 
     if (existing) {
-      deleteImageFile(`/uploads/${req.file.filename}`);
+      await deleteImageFile(req.file.path);
 
       return res.status(400).json({
         success: false,
@@ -127,7 +140,7 @@ export const createCategory = async (req, res) => {
     const category = await Category.create({
       name,
       slug,
-      image: `/uploads/${req.file.filename}`,
+      image: req.file.path,
     });
 
     res.status(201).json({
@@ -136,9 +149,11 @@ export const createCategory = async (req, res) => {
       category,
     });
   } catch (error) {
-    if (req.file) {
-      deleteImageFile(`/uploads/${req.file.filename}`);
+    if (req.file?.path) {
+      await deleteImageFile(req.file.path);
     }
+
+    console.error("createCategory error:", error);
 
     res.status(400).json({
       success: false,
@@ -154,8 +169,8 @@ export const updateCategory = async (req, res) => {
     const name = req.body.name?.trim();
 
     if (!name) {
-      if (req.file) {
-        deleteImageFile(`/uploads/${req.file.filename}`);
+      if (req.file?.path) {
+        await deleteImageFile(req.file.path);
       }
 
       return res.status(400).json({
@@ -167,8 +182,8 @@ export const updateCategory = async (req, res) => {
     const category = await Category.findById(id);
 
     if (!category) {
-      if (req.file) {
-        deleteImageFile(`/uploads/${req.file.filename}`);
+      if (req.file?.path) {
+        await deleteImageFile(req.file.path);
       }
 
       return res.status(404).json({
@@ -180,6 +195,10 @@ export const updateCategory = async (req, res) => {
     const slug = makeSlug(name);
 
     if (!slug) {
+      if (req.file?.path) {
+        await deleteImageFile(req.file.path);
+      }
+
       return res.status(400).json({
         success: false,
         message: "Enter a valid category name",
@@ -192,8 +211,8 @@ export const updateCategory = async (req, res) => {
     });
 
     if (existing) {
-      if (req.file) {
-        deleteImageFile(`/uploads/${req.file.filename}`);
+      if (req.file?.path) {
+        await deleteImageFile(req.file.path);
       }
 
       return res.status(400).json({
@@ -207,15 +226,16 @@ export const updateCategory = async (req, res) => {
     category.name = name;
     category.slug = slug;
 
-    if (req.file) {
-      category.image = `/uploads/${req.file.filename}`;
+    // Save Cloudinary URL
+    if (req.file?.path) {
+      category.image = req.file.path;
     }
 
     await category.save();
 
-    // Delete old image only after successful database update
-    if (req.file && oldImage) {
-      deleteImageFile(oldImage);
+    // Delete old image after successful database update
+    if (req.file?.path && oldImage) {
+      await deleteImageFile(oldImage);
     }
 
     res.json({
@@ -224,9 +244,11 @@ export const updateCategory = async (req, res) => {
       category,
     });
   } catch (error) {
-    if (req.file) {
-      deleteImageFile(`/uploads/${req.file.filename}`);
+    if (req.file?.path) {
+      await deleteImageFile(req.file.path);
     }
+
+    console.error("updateCategory error:", error);
 
     res.status(400).json({
       success: false,
@@ -260,6 +282,7 @@ export const deleteCategory = async (req, res) => {
 
     await Category.softDeleteById(req.params.id);
 
+    // Keep the image because this is a soft delete.
     res.json({
       success: true,
       message: "Category deleted successfully",
