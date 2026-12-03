@@ -20,6 +20,13 @@ import { razorpayWebhook } from "./controller/paymentController.js";
 
 const app = express();
 
+app.get("/api/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Backend API is working"
+    });
+});
+
 app.use(cors({
   origin: [
     "http://localhost:5173",
