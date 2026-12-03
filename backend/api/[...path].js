@@ -2,16 +2,32 @@
 import app from "../app.js";
 import connectDB from "../config/db.js";
 
-export default async function handler(req, res) {
-    try {
-        await connectDB();
-        return app(req, res);
-    } catch (error) {
-        console.error("Backend Error:", error);
+const allowedOrigins = [
+  "http://localhost:5173",
+  (process.env.FRONTEND_URL || "").trim().replace(/\/+$/, ""),
+  "https://shopify-xva1.vercel.app",
+].filter(Boolean);
 
-        return res.status(500).json({
-            success: false,
-            message: "Backend connection failed"
-        });
-    }
+export default async function handler(req, res) {
+  const origin = req.headers.origin;
+
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.setHeader("Vary", "Origin");
+  }
+
+  // Preflight: database connect kiye bina turant jawab do
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
+
+  try {
+    await connectDB();
+    return app(req, res);
+  } catch (error) {
+    return res.status(500).json({ success: false, message: "Server error" });
+  }
 }
