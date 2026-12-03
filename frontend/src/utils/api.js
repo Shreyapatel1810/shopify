@@ -1,8 +1,6 @@
 const HOST = window.location.hostname;
 
-export const SERVER = import.meta.env.DEV
-  ? `http://${HOST}:5000`
-  : "https://shopify-ug6j.vercel.app";
+export const SERVER = import.meta.env.DEV ? `http://${HOST}:5000` : "";
 export const API = `${SERVER}/api`;
 
 export const authHeader = () => ({
