@@ -19,6 +19,26 @@ import paymentRouter from "./routes/paymentRouter.js";
 import { razorpayWebhook } from "./controller/paymentController.js";
 
 const app = express();
+const clean = (u) => (u || "").trim().replace(/\/+$/, "");
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  clean(process.env.FRONTEND_URL),
+  "https://shopify-xva1.vercel.app",
+].filter(Boolean);
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(null, false);
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 app.get("/api/health", (req, res) => {
     res.status(200).json({
@@ -26,14 +46,6 @@ app.get("/api/health", (req, res) => {
         message: "Backend API is working"
     });
 });
-
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    process.env.FRONTEND_URL
-  ].filter(Boolean),
-  credentials: true
-}));
 
 // Keep webhook before express.json()
 app.post(
