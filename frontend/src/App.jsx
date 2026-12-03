@@ -9,7 +9,7 @@ import ShopCategory from "./pages/ShopCategory";
 import Signup from "./pages/Signup";
 import { Routes, Route, useLocation } from "react-router-dom";
 import AdminRoute from "./components/adminRoute/AdminRoute";
-import AdminLogin from "./pages/admin/adminLogin";
+import AdminLogin from "./pages/admin/AdminLogin";
 import AdminLayout from "./pages/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import ProductForm from "./pages/admin/ProductForm";
