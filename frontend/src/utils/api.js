@@ -1,8 +1,9 @@
-// On your PC this is "localhost", on a phone it is "192.168.1.20"
+// Local dev (npm run dev): backend port 5000 par hai (PC aur phone dono par chalega)
+// Production (Vercel): same domain use hoga, /api ko vercel.json backend ko forward karega
 const HOST = window.location.hostname;
 
-export const API = `http://${HOST}:5000/api`;
-export const SERVER = `http://${HOST}:5000`;
+export const SERVER = import.meta.env.DEV ? `http://${HOST}:5000` : "";
+export const API = `${SERVER}/api`;
 
 export const authHeader = () => ({
   Authorization: `Bearer ${localStorage.getItem("adminToken")}`,

@@ -4,31 +4,39 @@ import Product from "../models/Product.js";
 import slugify from "slugify";
 import fs from "fs";
 import path from "path";
+import { v2 as cloudinary } from "cloudinary";
 
 const makeSlug = (name) =>
   slugify(name, { lower: true, strict: true });
 
 
-const deleteImageFile = (image) => {
+const deleteImageFile = async (image) => {
   if (!image) return;
-
-  // Support both old array images and new single images
   const images = Array.isArray(image) ? image : [image];
 
-  images.forEach((img) => {
-    if (typeof img !== "string") return;
+  for (const img of images) {
+    if (typeof img !== "string") continue;
 
-    const filename = path.basename(img);
-    const imagePath = path.join(
-      process.cwd(),
-      "uploads",
-      filename
-    );
-
-    if (fs.existsSync(imagePath)) {
-      fs.unlinkSync(imagePath);
+    try {
+      if (img.startsWith("http")) {
+        // https://res.cloudinary.com/<cloud>/image/upload/v123/shopify/abc.jpg -> shopify/abc
+        const m = img.match(/\/upload\/(?:v\d+\/)?(.+)\.[a-z0-9]+$/i);
+        if (m && img.includes("res.cloudinary.com")) {
+          cloudinary.config({
+            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+            api_key: process.env.CLOUDINARY_API_KEY,
+            api_secret: process.env.CLOUDINARY_API_SECRET,
+          });
+          await cloudinary.uploader.destroy(m[1]);
+        }
+      } else {
+        const imagePath = path.join(process.cwd(), "uploads", path.basename(img));
+        if (fs.existsSync(imagePath)) fs.unlinkSync(imagePath);
+      }
+    } catch (e) {
+      console.error("delete image error:", e.message);
     }
-  });
+  }
 };
 
 // SEED DEFAULT CATEGORIES

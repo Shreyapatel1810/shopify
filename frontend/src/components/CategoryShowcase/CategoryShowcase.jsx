@@ -34,8 +34,7 @@ export default function CategoryShowcase() {
         const raw = Array.isArray(c.image) ? c.image[0] : c.image;
 
         // seeded defaults like "default-men.jpg" are not real files, so skip them
-        if (raw && raw.startsWith("/uploads/")) return toSrc(raw);
-
+        if (raw && (raw.startsWith("/uploads/") || raw.startsWith("http"))) return toSrc(raw);
         const p = all_product.find((x) => x.category === c.slug);
         return p ? getThumb(p) : "";
     };

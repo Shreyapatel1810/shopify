@@ -160,7 +160,7 @@ export const createProduct = async (req, res) => {
       return res.status(400).json({ success: false, message: err.message });
     }
 
-    const image = req.files.map((f) => `/uploads/${f.filename}`);
+    const image = req.files.map((f) => f.path);
     const payload = { ...req.body, category: cat.slug, image, sizes };
     applySizeTotals(payload, sizes);
 
@@ -189,7 +189,7 @@ export const updateProduct = async (req, res) => {
     }
 
     // ---------- images: keep old ones, drop removed, add new ----------
-    const newImages = (req.files || []).map((f) => `/uploads/${f.filename}`);
+    const newImages = (req.files || []).map((f) => f.path);
 
     if (newImages.length > 0 || data.removedImages) {
       const current = await Product.findById(req.params.id).select("image");
