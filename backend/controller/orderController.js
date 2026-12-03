@@ -70,13 +70,8 @@ const releaseCoupon = async (order) => {
 
   try {
     await Coupon.updateOne(
-      {
-        code: order.couponCode,
-        usedCount: { $gt: 0 },
-      },
-      {
-        $inc: { usedCount: -1 },
-      }
+      { code: order.couponCode, usedCount: { $gt: 0 } },
+      { $inc: { usedCount: -1 } }
     );
   } catch (err) {
     console.error("releaseCoupon error:", err.message);
@@ -153,10 +148,7 @@ export const placeOrder = async (req, res) => {
     const { items, addressId } = req.body;
 
     if (!Array.isArray(items) || items.length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: "Your cart is empty",
-      });
+      return res.status(400).json({ success: false, message: "Your cart is empty" });
     }
 
     if (!isId(addressId)) {
@@ -172,10 +164,7 @@ export const placeOrder = async (req, res) => {
     });
 
     if (!saved) {
-      return res.status(404).json({
-        success: false,
-        message: "Address not found",
-      });
+      return res.status(404).json({ success: false, message: "Address not found" });
     }
 
     const clean = {
@@ -222,10 +211,7 @@ export const placeOrder = async (req, res) => {
       paymentReference = cleanReference(req.body.paymentReference);
 
       if (!REF_RE.test(paymentReference)) {
-        return res.status(400).json({
-          success: false,
-          message: REF_MESSAGE,
-        });
+        return res.status(400).json({ success: false, message: REF_MESSAGE });
       }
 
       if (await referenceInUse(paymentReference)) {
@@ -256,10 +242,7 @@ export const placeOrder = async (req, res) => {
       const quantity = Math.floor(Number(line.quantity));
 
       if (!quantity || quantity < 1) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid quantity",
-        });
+        return res.status(400).json({ success: false, message: "Invalid quantity" });
       }
 
       const id = String(line.productId);
@@ -335,17 +318,10 @@ export const placeOrder = async (req, res) => {
 
     if (couponCode) {
       try {
-        ({ coupon, discount } = await checkCoupon(
-          couponCode,
-          itemsTotal,
-          req.userId
-        ));
+        ({ coupon, discount } = await checkCoupon(couponCode, itemsTotal, req.userId));
       } catch (err) {
         if (err instanceof CouponError) {
-          return res.status(400).json({
-            success: false,
-            message: err.message,
-          });
+          return res.status(400).json({ success: false, message: err.message });
         }
 
         throw err;
@@ -399,40 +375,10 @@ export const placeOrder = async (req, res) => {
         );
       }
 
-      return res.status(400).json({
-        success: false,
-        message: err.message,
-      });
+      return res.status(400).json({ success: false, message: err.message });
     }
 
-    // COD: hold the stock right away so two customers cannot buy the last item
-    if (order.paymentMethod === "COD") {
-      let problem = await stockShortage(order.items);
-
-      if (!problem) {
-        try {
-          await reserveStock(order.items);
-        } catch (e) {
-          problem = e.message;
-        }
-      }
-
-      if (problem) {
-        order.status = "Cancelled";
-        order.inventoryStatus = "released";
-        await order.save({ validateModifiedOnly: true });
-        await releaseCoupon(order);
-
-        return res.status(409).json({
-          success: false,
-          message: "An item in your cart just went out of stock. Please check your cart.",
-        });
-      }
-
-      order.inventoryStatus = "reserved";
-      await order.save({ validateModifiedOnly: true });
-      await broadcastStock(order.items.map((i) => i.product), true);
-    }
+    // COD does NOT reserve stock. Stock is reduced only when delivered.
 
     try {
       emitToAdmins("order:new", {
@@ -453,10 +399,7 @@ export const placeOrder = async (req, res) => {
       order,
     });
   } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    return res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -529,7 +472,7 @@ export const cancelOrder = async (req, res) => {
       });
     }
 
-    // give the held stock back (COD orders hold stock from the start)
+    // only held stock (rare for unpaid prepaid) is given back
     if (order.inventoryStatus === "reserved") {
       await releaseReservedStock(order.items);
       order.inventoryStatus = "released";
@@ -563,13 +506,7 @@ export const cancelOrder = async (req, res) => {
       console.error("socket emit error:", err.message);
     }
 
-    await broadcastStock(order.items.map((i) => i.product), true);
-
-    return res.json({
-      success: true,
-      message: "Order cancelled",
-      order,
-    });
+    return res.json({ success: true, message: "Order cancelled", order });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
   }
@@ -828,8 +765,7 @@ export const updateOrderStatus = async (req, res) => {
       });
     }
 
-    // Delivery stock handling: based on what happened to the stock,
-    // not on the payment type
+    // Delivery stock handling, based on what happened to the stock
     if (status === "Delivered") {
       if (isPrepaid(order) && order.paymentStatus !== "paid") {
         return res.status(400).json({
@@ -839,11 +775,11 @@ export const updateOrderStatus = async (req, res) => {
       }
 
       if (order.inventoryStatus === "reserved") {
-        // stock was held: remove it from stock AND from reserved
+        // prepaid: stock was held, remove it from stock AND reserved
         await consumeReservedStock(order.items);
         order.inventoryStatus = "deducted";
       } else if (order.inventoryStatus !== "deducted") {
-        // never held (older COD orders): just reduce stock
+        // COD: never held, just reduce stock
         await deductStock(order.items);
         order.inventoryStatus = "deducted";
       }
