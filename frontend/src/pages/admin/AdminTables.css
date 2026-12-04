@@ -1,687 +1,810 @@
-/* =========================================================
-   AdminTables.css (restyled, replaces the old file).
-   Relies on the --a-* tokens from admin.css and the pl-* classes
-   from ProductList.css (toolbar, card, table, pagination).
-   ========================================================= */
+
+/* =========================================
+   ADMIN ORDERS — PREMIUM BLUE UI
+========================================= */
+
+:root {
+  --od-primary: var(--a-primary, #2563eb);
+  --od-primary-soft: var(--a-primary-soft, #eff6ff);
+  --od-text: var(--a-text, #172554);
+  --od-muted: var(--a-muted, #64748b);
+  --od-border: var(--a-border, #e2e8f0);
+  --od-surface: var(--a-surface, #ffffff);
+  --od-bg: var(--a-bg, #f8fafc);
+  --od-radius: 12px;
+  --od-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+/* =========================================
+   SUMMARY
+========================================= */
 
 .tb-summary {
-  margin: 0 0 0 auto;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--a-muted);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-/* ---------- status tabs ---------- */
+.tb-summary > * {
+  min-width: 0;
+  padding: 19px 20px;
+  background: var(--od-surface);
+  border: 1px solid var(--od-border);
+  border-radius: var(--od-radius);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+/* =========================================
+   ORDER FILTER TABS
+========================================= */
+
 .od-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--a-border);
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 7px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  background: #f1f5f9;
+  border: 1px solid var(--od-border);
+  border-radius: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
+
 .od-tabs button {
-  padding: 8px 16px;
-  border: 1px solid var(--a-border);
-  border-radius: 999px;
-  background: var(--a-surface);
-  color: var(--a-muted);
-  font-family: inherit;
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  font: inherit;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  transition: 0.2s ease;
 }
-.od-tabs button span { margin-left: 4px; color: var(--a-faint); }
-.od-tabs button:hover { border-color: var(--a-primary); color: var(--a-primary); }
 
-/* tabs that need your attention (to verify / to refund) */
-.od-tabs button.attn {
-  background: #fff4e0;
-  border-color: #fcd9a0;
-  color: #b26a00;
+.od-tabs button:hover {
+  color: var(--od-primary);
+  background: #fff;
 }
-.od-tabs button.attn span { color: #b26a00; }
 
 .od-tabs button.active {
-  background: var(--a-grad);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
+  color: var(--od-primary);
+  background: #fff;
+  border-color: #dbeafe;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
-.od-tabs button.active span { color: rgba(255, 255, 255, 0.85); }
 
-/* ---------- table cells ---------- */
-.od-id { font-weight: 700; white-space: nowrap; }
-.od-muted { color: var(--a-muted); white-space: nowrap; }
+.od-tabs .attn {
+  color: #b45309;
+  background: #fffbeb;
+}
 
-.od-customer { display: flex; align-items: center; gap: 10px; min-width: 190px; }
-/* small avatar (shared by the orders and users tables) */
+/* =========================================
+   ORDER TEXT
+========================================= */
+
+.od-id {
+  color: #1e40af;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.od-muted {
+  color: var(--od-muted);
+  font-size: 12px;
+}
+
+.od-customer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+  max-width: 250px;
+  overflow-wrap: anywhere;
+  color: var(--od-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .av {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
   width: 34px;
   height: 34px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--a-grad);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-}
-.od-customer strong { display: block; font-size: 14px; font-weight: 700; }
-.od-customer small { display: block; color: var(--a-muted); font-size: 12px; }
-
-.od-total { white-space: nowrap; }
-.od-total strong { display: block; font-weight: 700; }
-.od-total small { color: #15803d; font-size: 12px; font-weight: 600; }
-
-.od-pay { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
-.od-pay > span { color: var(--a-muted); font-size: 12.5px; }
-
-/* payment state pills (used in the table and in the details dialog) */
-.od-pay em,
-.od-pay-st {
-  display: inline-block;
-  padding: 3px 11px;
-  border-radius: 999px;
+  border-radius: 9px;
+  color: #1d4ed8;
+  background: #dbeafe;
   font-size: 12px;
+  font-weight: 700;
+}
+
+.od-total {
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================
+   PAYMENT BADGES
+========================================= */
+
+.od-pay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.od-pay em {
+  color: var(--od-muted);
+  font-size: 11px;
   font-style: normal;
-  font-weight: 700;
 }
-.od-pay-paid     { background: #22c55e1f; color: #15803d; }
-.od-pay-pending  { background: #fff4e0; color: #b26a00; }
-.od-pay-failed   { background: #fde8e8; color: #b42318; }
-.od-pay-due      { background: #fde8e8; color: #b42318; }
-.od-pay-refunded { background: #0ea5e91f; color: #0284c7; }
 
-/* ---------- order status select ---------- */
-.order-status {
-  padding: 7px 12px;
+.od-pay-st,
+.od-pay-paid,
+.od-pay-pending,
+.od-pay-failed,
+.od-pay-due,
+.od-pay-refunded {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 9px;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 13px;
+  border-radius: 7px;
+  font-size: 11px;
   font-weight: 700;
-  cursor: pointer;
+  line-height: 1.3;
 }
-.order-status:disabled { opacity: 0.8; cursor: not-allowed; }
 
-/* same palette as the dashboard donut */
-.os-placed       { background: #6366f11f; color: #4f46e5; }
-.os-in-progress  { background: #f59e0b1f; color: #b26a00; }
-.os-shipped      { background: #0ea5e91f; color: #0284c7; }
-.os-delivered    { background: #22c55e1f; color: #15803d; }
-.os-cancelled    { background: #ef44441f; color: #dc2626; }
+.od-pay-st {
+  color: #475569;
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
 
-.od-status-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.od-status-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.od-pay-paid {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
 
-/* ---------- action buttons ---------- */
+.od-pay-pending {
+  color: #a16207;
+  background: #fefce8;
+  border-color: #fde68a;
+}
+
+.od-pay-failed {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.od-pay-due {
+  color: #c2410c;
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.od-pay-refunded {
+  color: #6d28d9;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+/* =========================================
+   ORDER STATUS
+========================================= */
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.os-placed {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.os-in-progress {
+  color: #a16207;
+  background: #fefce8;
+  border-color: #fde68a;
+}
+
+.os-shipped {
+  color: #6d28d9;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+}
+
+.os-delivered {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.os-cancelled {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.od-status-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.od-status-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
 .od-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  padding: 0 20px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
+  gap: 7px;
+  min-height: 37px;
+  padding: 9px 13px;
+  border: 1px solid var(--od-border);
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
   cursor: pointer;
-  transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
-.od-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.od-btn:hover:not(:disabled) { transform: translateY(-2px); }
 
-.od-btn-sm { height: 32px; padding: 0 14px; font-size: 12px; }
+.od-btn:hover {
+  transform: translateY(-1px);
+  border-color: #bfdbfe;
+  background: #f8fbff;
+  color: var(--od-primary);
+}
+
+.od-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.od-btn-sm {
+  min-height: 31px;
+  padding: 6px 9px;
+  font-size: 11px;
+}
 
 .od-btn-ok {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(34, 197, 94, 0.28);
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
 }
+
+.od-btn-ok:hover {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
 .od-btn-no {
+  color: #b91c1c;
   background: #fef2f2;
   border-color: #fecaca;
-  color: #dc2626;
 }
-.od-btn-no:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+.od-btn-no:hover {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
 
 .od-btn-refund {
-  background: var(--a-grad);
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
+  color: #6d28d9;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
 }
-.od-btn-ghost {
-  background: var(--a-surface);
-  border-color: var(--a-border);
-  color: var(--a-muted);
-}
-.od-btn-ghost:hover:not(:disabled) { border-color: var(--a-primary); color: var(--a-primary); }
 
-/* ---------- details dialog ---------- */
-.od-modal { max-width: 660px; }
+.od-btn-refund:hover {
+  color: #5b21b6;
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+.od-btn-ghost {
+  color: #64748b;
+  background: transparent;
+  border-color: transparent;
+}
+
+.od-btn-ghost:hover {
+  color: var(--od-primary);
+  background: #eff6ff;
+}
+
+/* =========================================
+   ORDER DETAILS MODAL
+========================================= */
+
+.od-modal {
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(88vh, 850px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid var(--od-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.2);
+}
 
 .od-modal-head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 0 28px 4px 0;
+  gap: 16px;
+  padding-bottom: 17px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--od-border);
 }
-.od-modal-head h2 { margin: 0; }
-.od-modal-head > div > span { color: var(--a-muted); font-size: 13px; }
+
+.od-modal-head h2,
+.od-modal-head h3 {
+  margin: 0;
+  color: var(--od-text);
+  font-size: 19px;
+  font-weight: 750;
+}
 
 .od-pill {
-  padding: 5px 14px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.order-item img { border: 1px solid var(--a-border); }
-.order-item small { color: var(--a-muted); font-size: 12.5px; }
-
-.od-summary {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 14px;
-  padding: 14px 16px;
-  background: var(--a-bg);
-  border-radius: 14px;
-  font-size: 14px;
-}
-.od-summary > div { display: flex; justify-content: space-between; }
-.od-save { color: #15803d; font-weight: 600; }
-.od-grand {
-  margin-top: 4px;
-  padding-top: 10px;
-  border-top: 1px solid var(--a-border);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.od-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.od-small { color: var(--a-muted); font-size: 12.5px; }
-
-/* ---------- bank transfer box ---------- */
-.od-verify {
-  margin: 20px 0 4px;
-  padding: 16px 18px;
-  background: var(--a-primary-soft);
-  border-radius: 16px;
-}
-.od-verify h4 { margin-top: 0; }
-
-.od-ref {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--a-surface);
-  border: 1px solid var(--a-border);
-  border-radius: 14px;
-}
-.od-ref span { color: var(--a-muted); font-size: 12.5px; }
-.od-ref code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13.5px;
-  font-weight: 700;
-  word-break: break-all;
-}
-.od-copy {
-  margin-left: auto;
-  padding: 5px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--a-primary-soft);
-  color: var(--a-primary);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.od-copy:hover { background: rgba(var(--a-rgb), 0.18); }
-
-.od-verify-hint { margin: 12px 0 0; color: var(--a-muted); font-size: 13px; line-height: 1.5; }
-.od-verify-note {
-  margin: 12px 0 0;
-  padding: 10px 14px;
-  background: #fff4e0;
-  border-radius: 12px;
-  color: #92560a;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.od-verify-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.od-reject { margin-top: 12px; }
-
-.od-status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.od-status-row small { color: var(--a-muted); }
-
-/* ---------- small dialog from the table buttons ---------- */
-.od-quick-overlay { z-index: 1100; }
-.od-quick { max-width: 460px; }
-.od-quick h2 { margin: 0 0 6px; }
-.od-quick-lead { margin: 0 0 16px !important; color: var(--a-muted); font-size: 14px; line-height: 1.55; }
-
-.od-field {
-  display: block;
-  margin: 14px 0 6px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.od-quick input[type="text"],
-.od-reject input {
-  width: 100%;
-  height: 42px;
-  padding: 0 16px;
-  box-sizing: border-box;
-  background: var(--a-surface);
-  border: 1px solid var(--a-border);
-  border-radius: 999px;
-  color: var(--a-text);
-  font-family: inherit;
-  font-size: 14px;
-}
-.od-quick input[type="text"]:focus,
-.od-reject input:focus {
-  outline: none;
-  border-color: var(--a-primary);
-  box-shadow: 0 0 0 3px var(--a-primary-ring);
-}
-
-.od-check {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  font-size: 14px;
-  cursor: pointer;
-}
-.od-check input { width: 18px; height: 18px; accent-color: var(--a-primary); }
-
-.od-quick .od-verify-actions .od-btn { flex: 1; }
-
-.refund-label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 700; }
-
-.od-verify input[type="text"] {
-  width: 100%;
-  height: 42px;
-  padding: 0 16px;
-  box-sizing: border-box;
-  background: var(--a-surface);
-  border: 1px solid var(--a-border);
-  border-radius: 999px;
-  color: var(--a-text);
-  font-family: inherit;
-  font-size: 14px;
-}
-.od-verify input[type="text"]:focus {
-  outline: none;
-  border-color: var(--a-primary);
-  box-shadow: 0 0 0 3px var(--a-primary-ring);
-}
-.od-verify input:disabled,
-.od-quick input:disabled { opacity: 0.6; cursor: not-allowed; }
-
-/* the open list of options stays readable */
-.order-status option { background: #fff; color: var(--a-text); }
-
-/* ---------- responsive ---------- */
-@media (max-width: 700px) {
-  .tb-summary { margin-left: 0; flex-basis: 100%; }
-  .od-two { grid-template-columns: 1fr; }
-  .od-modal-head { flex-direction: column; }
-  .od-tabs { padding: 12px 14px; }
-}/* =========================================================
-   AdminTables.css (restyled, replaces the old file).
-   Relies on the --a-* tokens from admin.css and the pl-* classes
-   from ProductList.css (toolbar, card, table, pagination).
-   ========================================================= */
-
-.tb-summary {
-  margin: 0 0 0 auto;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--a-muted);
-}
-
-/* ---------- status tabs ---------- */
-.od-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--a-border);
-}
-.od-tabs button {
-  padding: 8px 16px;
-  border: 1px solid var(--a-border);
-  border-radius: 999px;
-  background: var(--a-surface);
-  color: var(--a-muted);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
-}
-.od-tabs button span { margin-left: 4px; color: var(--a-faint); }
-.od-tabs button:hover { border-color: var(--a-primary); color: var(--a-primary); }
-
-/* tabs that need your attention (to verify / to refund) */
-.od-tabs button.attn {
-  background: #fff4e0;
-  border-color: #fcd9a0;
-  color: #b26a00;
-}
-.od-tabs button.attn span { color: #b26a00; }
-
-.od-tabs button.active {
-  background: var(--a-grad);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
-}
-.od-tabs button.active span { color: rgba(255, 255, 255, 0.85); }
-
-/* ---------- table cells ---------- */
-.od-id { font-weight: 700; white-space: nowrap; }
-.od-muted { color: var(--a-muted); white-space: nowrap; }
-
-.od-customer { display: flex; align-items: center; gap: 10px; min-width: 190px; }
-/* small avatar (shared by the orders and users tables) */
-.av {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--a-grad);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-}
-.od-customer strong { display: block; font-size: 14px; font-weight: 700; }
-.od-customer small { display: block; color: var(--a-muted); font-size: 12px; }
-
-.od-total { white-space: nowrap; }
-.od-total strong { display: block; font-weight: 700; }
-.od-total small { color: #15803d; font-size: 12px; font-weight: 600; }
-
-.od-pay { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; white-space: nowrap; }
-.od-pay > span { color: var(--a-muted); font-size: 12.5px; }
-
-/* payment state pills (used in the table and in the details dialog) */
-.od-pay em,
-.od-pay-st {
-  display: inline-block;
-  padding: 3px 11px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 700;
-}
-.od-pay-paid     { background: #22c55e1f; color: #15803d; }
-.od-pay-pending  { background: #fff4e0; color: #b26a00; }
-.od-pay-failed   { background: #fde8e8; color: #b42318; }
-.od-pay-due      { background: #fde8e8; color: #b42318; }
-.od-pay-refunded { background: #0ea5e91f; color: #0284c7; }
-
-/* ---------- order status select ---------- */
-.order-status {
-  padding: 7px 12px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.order-status:disabled { opacity: 0.8; cursor: not-allowed; }
-
-/* same palette as the dashboard donut */
-.os-placed       { background: #6366f11f; color: #4f46e5; }
-.os-in-progress  { background: #f59e0b1f; color: #b26a00; }
-.os-shipped      { background: #0ea5e91f; color: #0284c7; }
-.os-delivered    { background: #22c55e1f; color: #15803d; }
-.os-cancelled    { background: #ef44441f; color: #dc2626; }
-
-.od-status-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.od-status-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-
-/* ---------- action buttons ---------- */
-.od-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  height: 40px;
-  padding: 0 20px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 14px;
+  width: fit-content;
+  padding: 5px 9px;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  font-size: 11px;
   font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
 }
-.od-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.od-btn:hover:not(:disabled) { transform: translateY(-2px); }
 
-.od-btn-sm { height: 32px; padding: 0 14px; font-size: 12px; }
+/* =========================================
+   ORDER ITEMS
+========================================= */
 
-.od-btn-ok {
-  background: linear-gradient(135deg, #22c55e, #16a34a);
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(34, 197, 94, 0.28);
-}
-.od-btn-no {
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #dc2626;
-}
-.od-btn-no:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; color: #fff; }
-
-.od-btn-refund {
-  background: var(--a-grad);
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(var(--a-rgb), 0.25);
-}
-.od-btn-ghost {
-  background: var(--a-surface);
-  border-color: var(--a-border);
-  color: var(--a-muted);
-}
-.od-btn-ghost:hover:not(:disabled) { border-color: var(--a-primary); color: var(--a-primary); }
-
-/* ---------- details dialog ---------- */
-.od-modal { max-width: 660px; }
-
-.od-modal-head {
+.order-item {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 0 28px 4px 0;
-}
-.od-modal-head h2 { margin: 0; }
-.od-modal-head > div > span { color: var(--a-muted); font-size: 13px; }
-
-.od-pill {
-  padding: 5px 14px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2f7;
 }
 
-.order-item img { border: 1px solid var(--a-border); }
-.order-item small { color: var(--a-muted); font-size: 12.5px; }
+.order-item:last-child {
+  border-bottom: 0;
+}
+
+.order-item img {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 65px;
+  object-fit: cover;
+  border: 1px solid var(--od-border);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.order-item > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.order-item small {
+  display: block;
+  margin-top: 4px;
+  color: var(--od-muted);
+  font-size: 11px;
+}
+
+/* =========================================
+   ORDER TOTAL SUMMARY
+========================================= */
 
 .od-summary {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 14px;
-  padding: 14px 16px;
-  background: var(--a-bg);
-  border-radius: 14px;
-  font-size: 14px;
+  gap: 10px;
+  padding: 16px;
+  margin-top: 16px;
+  border: 1px solid var(--od-border);
+  border-radius: 10px;
+  background: #f8fafc;
 }
-.od-summary > div { display: flex; justify-content: space-between; }
-.od-save { color: #15803d; font-weight: 600; }
+
+.od-summary > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.od-save {
+  color: #15803d !important;
+}
+
 .od-grand {
-  margin-top: 4px;
-  padding-top: 10px;
-  border-top: 1px solid var(--a-border);
-  font-size: 16px;
-  font-weight: 700;
+  padding-top: 12px;
+  margin-top: 3px;
+  border-top: 1px solid var(--od-border);
+  color: #0f172a !important;
+  font-size: 16px !important;
+  font-weight: 750;
 }
 
-.od-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.od-small { color: var(--a-muted); font-size: 12.5px; }
+.od-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
 
-/* ---------- bank transfer box ---------- */
+.od-small {
+  color: var(--od-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   BANK TRANSFER VERIFICATION
+========================================= */
+
 .od-verify {
-  margin: 20px 0 4px;
-  padding: 16px 18px;
-  background: var(--a-primary-soft);
-  border-radius: 16px;
+  padding: 17px;
+  margin-top: 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 11px;
+  background: #f8fbff;
 }
-.od-verify h4 { margin-top: 0; }
 
 .od-ref {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--a-surface);
-  border: 1px solid var(--a-border);
-  border-radius: 14px;
-}
-.od-ref span { color: var(--a-muted); font-size: 12.5px; }
-.od-ref code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13.5px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px dashed #93c5fd;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e40af;
+  font-size: 13px;
   font-weight: 700;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
+
 .od-copy {
-  margin-left: auto;
-  padding: 5px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--a-primary-soft);
-  color: var(--a-primary);
-  font-family: inherit;
-  font-size: 12px;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
-.od-copy:hover { background: rgba(var(--a-rgb), 0.18); }
 
-.od-verify-hint { margin: 12px 0 0; color: var(--a-muted); font-size: 13px; line-height: 1.5; }
-.od-verify-note {
-  margin: 12px 0 0;
-  padding: 10px 14px;
-  background: #fff4e0;
-  border-radius: 12px;
-  color: #92560a;
-  font-size: 13px;
-  line-height: 1.5;
+.od-copy:hover {
+  background: #dbeafe;
 }
 
-.od-verify-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.od-reject { margin-top: 12px; }
+.od-verify-hint,
+.od-verify-note {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
 
-.od-status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-.od-status-row small { color: var(--a-muted); }
+.od-verify-note {
+  padding: 10px 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  color: #92400e;
+  background: #fffbeb;
+}
 
-/* ---------- small dialog from the table buttons ---------- */
-.od-quick-overlay { z-index: 1100; }
-.od-quick { max-width: 460px; }
-.od-quick h2 { margin: 0 0 6px; }
-.od-quick-lead { margin: 0 0 16px !important; color: var(--a-muted); font-size: 14px; line-height: 1.55; }
+.od-verify-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.od-reject {
+  padding: 15px;
+  margin-top: 14px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fffafa;
+}
+
+.od-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+/* =========================================
+   QUICK ACTION DIALOGS
+========================================= */
+
+.od-quick-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.od-quick {
+  width: min(440px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid var(--od-border);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+}
+
+.od-quick h2,
+.od-quick h3 {
+  margin: 0 0 8px;
+  color: var(--od-text);
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.od-quick-lead {
+  margin: 0 0 19px;
+  color: var(--od-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
 
 .od-field {
-  display: block;
-  margin: 14px 0 6px;
-  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 15px;
+}
+
+.od-field label,
+.refund-label {
+  color: #334155;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .od-quick input[type="text"],
-.od-reject input {
+.od-reject input,
+.od-verify input[type="text"] {
   width: 100%;
-  height: 42px;
-  padding: 0 16px;
-  box-sizing: border-box;
-  background: var(--a-surface);
-  border: 1px solid var(--a-border);
-  border-radius: 999px;
-  color: var(--a-text);
-  font-family: inherit;
-  font-size: 14px;
-}
-.od-quick input[type="text"]:focus,
-.od-reject input:focus {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
   outline: none;
-  border-color: var(--a-primary);
-  box-shadow: 0 0 0 3px var(--a-primary-ring);
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.od-quick input[type="text"]:focus,
+.od-reject input:focus,
+.od-verify input[type="text"]:focus {
+  border-color: var(--od-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 .od-check {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  font-size: 14px;
-  cursor: pointer;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 14px 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.5;
 }
-.od-check input { width: 18px; height: 18px; accent-color: var(--a-primary); }
 
-.od-quick .od-verify-actions .od-btn { flex: 1; }
+.od-check input {
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--od-primary);
+}
 
-.refund-label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 700; }
+.refund-label {
+  display: block;
+  margin-bottom: 7px;
+}
 
-.od-verify input[type="text"] {
+.od-quick .od-verify-actions {
+  justify-content: flex-end;
+  padding-top: 15px;
+  margin-top: 18px;
+  border-top: 1px solid var(--od-border);
+}
+
+/* =========================================
+   TABLE STYLING
+========================================= */
+
+.admin-table,
+.orders-table {
   width: 100%;
-  height: 42px;
-  padding: 0 16px;
-  box-sizing: border-box;
-  background: var(--a-surface);
-  border: 1px solid var(--a-border);
-  border-radius: 999px;
-  color: var(--a-text);
-  font-family: inherit;
-  font-size: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
 }
-.od-verify input[type="text"]:focus {
-  outline: none;
-  border-color: var(--a-primary);
-  box-shadow: 0 0 0 3px var(--a-primary-ring);
+
+.admin-table th,
+.orders-table th {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--od-border);
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-.od-verify input:disabled,
-.od-quick input:disabled { opacity: 0.6; cursor: not-allowed; }
 
-/* the open list of options stays readable */
-.order-status option { background: #fff; color: var(--a-text); }
+.admin-table td,
+.orders-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #edf2f7;
+  color: #334155;
+  font-size: 13px;
+  vertical-align: middle;
+}
 
-/* ---------- responsive ---------- */
+.admin-table tbody tr:hover,
+.orders-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.admin-table tbody tr:last-child td,
+.orders-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .tb-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .od-modal {
+    padding: 20px;
+  }
+}
+
 @media (max-width: 700px) {
-  .tb-summary { margin-left: 0; flex-basis: 100%; }
-  .od-two { grid-template-columns: 1fr; }
-  .od-modal-head { flex-direction: column; }
-  .od-tabs { padding: 12px 14px; }
+  .od-tabs {
+    gap: 5px;
+  }
+
+  .od-tabs button {
+    min-height: 35px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .tb-summary {
+    gap: 10px;
+  }
+
+  .od-two {
+    grid-template-columns: 1fr;
+  }
+
+  .od-modal {
+    width: calc(100vw - 20px);
+    padding: 17px;
+    border-radius: 12px;
+  }
+
+  .od-quick {
+    padding: 19px;
+  }
+
+  .od-status-actions {
+    gap: 5px;
+  }
+
+  .od-verify-actions {
+    flex-direction: column;
+  }
+
+  .od-verify-actions .od-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .tb-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tb-summary > * {
+    padding: 14px;
+  }
+
+  .od-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .od-ref {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .od-status-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
