@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import "./SizeGuide.css";
 
 const ADULT = {
@@ -51,6 +52,7 @@ export default function SizeGuide({ highlight, category }) {
     };
 
     const previousOverflow = document.body.style.overflow;
+
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
 
@@ -73,86 +75,97 @@ export default function SizeGuide({ highlight, category }) {
         Size Guide
       </button>
 
-      {open && (
-        <div
-          className="sg-overlay"
-          onClick={() => setOpen(false)}
-        >
+      {open &&
+        createPortal(
           <div
-            className="sg-box"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="sg-title"
-            onClick={(event) => event.stopPropagation()}
+            className="sg-overlay"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                setOpen(false);
+              }
+            }}
           >
-            <button
-              type="button"
-              className="sg-close"
-              aria-label="Close size guide"
-              onClick={() => setOpen(false)}
-              autoFocus
+            <div
+              className="sg-box"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sg-title"
             >
-              ×
-            </button>
+              <button
+                type="button"
+                className="sg-close"
+                aria-label="Close size guide"
+                onClick={() => setOpen(false)}
+                autoFocus
+              >
+                ×
+              </button>
 
-            <div className="sg-heading">
-              <span className="sg-eyebrow">FIND YOUR PERFECT FIT</span>
-              <h3 id="sg-title">{chart.title}</h3>
-              <p className="sg-sub">
-                All measurements are in inches.
-              </p>
-            </div>
-
-            <div className="sg-table-wrap">
-              <table className="sg-table">
-                <thead>
-                  <tr>
-                    {chart.cols.map((column) => (
-                      <th key={column}>{column}</th>
-                    ))}
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {chart.rows.map((row) => (
-                    <tr
-                      key={row.size}
-                      className={
-                        String(row.size).toUpperCase() ===
-                        String(highlight || "").toUpperCase()
-                          ? "on"
-                          : ""
-                      }
-                    >
-                      <td><strong>{row.size}</strong></td>
-                      {row.v.map((value, index) => (
-                        <td key={index}>{value}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="sg-tips">
-              <div className="sg-tips-title">
-                <span>01</span>
-                <strong>How to measure</strong>
+              <div className="sg-heading">
+                <span className="sg-eyebrow">
+                  FIND YOUR PERFECT FIT
+                </span>
+                <h3 id="sg-title">{chart.title}</h3>
+                <p className="sg-sub">
+                  All measurements are in inches.
+                </p>
               </div>
 
-              <ul>
-                {chart.tips.map((tip) => (
-                  <li key={tip}>{tip}</li>
-                ))}
-              </ul>
-            </div>
+              <div className="sg-table-wrap">
+                <table className="sg-table">
+                  <thead>
+                    <tr>
+                      {chart.cols.map((column) => (
+                        <th key={column}>{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
 
-            <p className="sg-footer-note">
-              NEED HELP FINDING YOUR SIZE? CHOOSE THE LARGER SIZE IF YOU ARE BETWEEN TWO SIZES.
-            </p>
-          </div>
-        </div>
-      )}
+                  <tbody>
+                    {chart.rows.map((row) => (
+                      <tr
+                        key={row.size}
+                        className={
+                          String(row.size).toUpperCase() ===
+                          String(highlight || "").toUpperCase()
+                            ? "on"
+                            : ""
+                        }
+                      >
+                        <td>
+                          <strong>{row.size}</strong>
+                        </td>
+
+                        {row.v.map((value, index) => (
+                          <td key={index}>{value}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="sg-tips">
+                <div className="sg-tips-title">
+                  <span>01</span>
+                  <strong>How to measure</strong>
+                </div>
+
+                <ul>
+                  {chart.tips.map((tip) => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="sg-footer-note">
+                NEED HELP FINDING YOUR SIZE? CHOOSE THE LARGER SIZE IF
+                YOU ARE BETWEEN TWO SIZES.
+              </p>
+            </div>
+          </div>,
+          document.body
+        )}
     </>
   );
 }

@@ -1,4 +1,11 @@
 
+/* =========================================
+   SIZE GUIDE — PREMIUM STORE THEME
+   Ivory / Charcoal / Champagne Gold
+========================================= */
+
+/* ---------- Trigger Button ---------- */
+
 .sg-link {
   display: inline-flex;
   align-items: center;
@@ -23,57 +30,102 @@
   line-height: 1;
 }
 
+/* =========================================
+   FULL SCREEN MODAL OVERLAY
+========================================= */
+
 .sg-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 18px;
-  background: rgba(20, 19, 17, 0.68);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(20, 19, 17, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
   animation: sg-fade 0.25s ease;
 }
 
+/* =========================================
+   MODAL BOX
+========================================= */
+
 .sg-box {
   position: relative;
-  width: 100%;
+
+  width: min(570px, 100%);
   max-width: 570px;
-  max-height: 88vh;
+  max-height: calc(100dvh - 40px);
+
+  overflow-x: hidden;
   overflow-y: auto;
+
+  box-sizing: border-box;
+  margin: auto;
   padding: 38px 36px 28px;
+
   background: #faf9f6;
   color: #25231f;
+
   border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 3px;
+  border-radius: 5px;
+
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.3);
+
   animation: sg-pop 0.3s ease;
 }
+
+/* ---------- Close Button ---------- */
 
 .sg-close {
   position: absolute;
   top: 17px;
   right: 18px;
+
   display: grid;
   place-items: center;
+
   width: 36px;
   height: 36px;
   padding: 0;
+
   border: 1px solid #e6e1d9;
   border-radius: 50%;
+
   background: transparent;
   color: #292722;
+
   font-size: 25px;
   line-height: 1;
+
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .sg-close:hover {
+  border-color: #25231f;
   background: #25231f;
   color: #fff;
 }
+
+/* =========================================
+   HEADING
+========================================= */
 
 .sg-heading {
   padding-bottom: 23px;
@@ -83,6 +135,7 @@
 .sg-eyebrow {
   display: block;
   margin-bottom: 10px;
+
   color: #9a8064;
   font-size: 10px;
   font-weight: 700;
@@ -91,23 +144,32 @@
 
 .sg-box h3 {
   margin: 0;
+
   color: #24221e;
+
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(27px, 5vw, 34px);
   font-weight: 400;
   letter-spacing: -0.04em;
+  line-height: 1.2;
 }
 
 .sg-sub {
   margin: 9px 0 0;
+
   color: #817c73;
   font-size: 12px;
   letter-spacing: 0.03em;
 }
 
+/* =========================================
+   SIZE TABLE
+========================================= */
+
 .sg-table-wrap {
   width: 100%;
   margin-top: 24px;
+
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: #c9bba9 transparent;
@@ -116,14 +178,17 @@
 .sg-table {
   width: 100%;
   min-width: 390px;
+
   border-collapse: collapse;
   text-align: center;
 }
 
 .sg-table th {
   padding: 13px 9px;
+
   background: #eeeae3;
   color: #70695f;
+
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -131,26 +196,29 @@
 }
 
 .sg-table th:first-child {
-  text-align: left;
   padding-left: 17px;
+  text-align: left;
 }
 
 .sg-table td {
   padding: 14px 9px;
+
   border-bottom: 1px solid #eae6df;
+
   color: #5e5a53;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
 .sg-table td:first-child {
-  text-align: left;
   padding-left: 17px;
   color: #292722;
+  text-align: left;
 }
 
 .sg-table td strong {
   font-size: 13px;
+  font-weight: 700;
 }
 
 .sg-table tbody tr {
@@ -160,6 +228,8 @@
 .sg-table tbody tr:hover {
   background: #f1eee8;
 }
+
+/* Selected size */
 
 .sg-table tr.on td {
   background: #e9e1d5;
@@ -171,17 +241,25 @@
   box-shadow: inset 3px 0 #9a8064;
 }
 
+/* =========================================
+   MEASUREMENT TIPS
+========================================= */
+
 .sg-tips {
   margin-top: 25px;
   padding: 19px 20px;
+
   background: #efede7;
+  border: 1px solid #e9e4db;
 }
 
 .sg-tips-title {
   display: flex;
   align-items: center;
   gap: 10px;
+
   margin-bottom: 12px;
+
   color: #292722;
   font-size: 13px;
 }
@@ -192,18 +270,33 @@
   letter-spacing: 0.1em;
 }
 
+.sg-tips-title strong {
+  font-weight: 700;
+}
+
 .sg-tips ul {
   display: grid;
   gap: 9px;
+
   margin: 0;
   padding-left: 17px;
+
   color: #706b62;
   font-size: 12px;
   line-height: 1.7;
 }
 
+.sg-tips li {
+  padding-left: 2px;
+}
+
+/* =========================================
+   FOOTER NOTE
+========================================= */
+
 .sg-footer-note {
   margin: 20px 0 0;
+
   color: #a0978a;
   font-size: 9px;
   line-height: 1.7;
@@ -211,21 +304,50 @@
   text-align: center;
 }
 
+/* =========================================
+   ANIMATIONS
+========================================= */
+
 @keyframes sg-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes sg-pop {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(15px) scale(0.98);
   }
+
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .sg-box {
+    width: min(540px, 100%);
+    padding: 35px 25px 25px;
+  }
+
+  .sg-table {
+    min-width: 380px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 600px) {
   .sg-overlay {
@@ -233,15 +355,30 @@
   }
 
   .sg-box {
-    max-height: 90vh;
+    width: 100%;
+    max-height: calc(100dvh - 24px);
     padding: 32px 17px 22px;
+    border-radius: 5px;
   }
 
   .sg-close {
     top: 12px;
     right: 12px;
+
     width: 32px;
     height: 32px;
+  }
+
+  .sg-eyebrow {
+    font-size: 9px;
+  }
+
+  .sg-box h3 {
+    font-size: 28px;
+  }
+
+  .sg-sub {
+    font-size: 11px;
   }
 
   .sg-table {
@@ -254,14 +391,52 @@
     font-size: 11px;
   }
 
+  .sg-table th:first-child,
+  .sg-table td:first-child {
+    padding-left: 12px;
+  }
+
   .sg-tips {
+    margin-top: 20px;
     padding: 15px;
+  }
+
+  .sg-tips ul {
+    font-size: 11px;
+  }
+
+  .sg-footer-note {
+    font-size: 8px;
   }
 }
 
+/* Smaller phones */
+
+@media (max-width: 380px) {
+  .sg-box {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .sg-box h3 {
+    font-size: 25px;
+  }
+
+  .sg-table {
+    min-width: 340px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .sg-overlay,
-  .sg-box {
+  .sg-box,
+  .sg-link,
+  .sg-close {
     animation: none;
+    transition: none;
   }
 }
