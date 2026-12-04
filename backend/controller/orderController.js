@@ -403,9 +403,6 @@ export const placeOrder = async (req, res) => {
   }
 };
 
-// --------------------------------------------------
-// CUSTOMER: READ ORDERS
-// --------------------------------------------------
 
 export const getMyOrders = async (req, res) => {
   try {
@@ -775,7 +772,6 @@ export const updateOrderStatus = async (req, res) => {
       }
 
       if (order.inventoryStatus === "reserved") {
-        // prepaid: stock was held, remove it from stock AND reserved
         await consumeReservedStock(order.items);
         order.inventoryStatus = "deducted";
       } else if (order.inventoryStatus !== "deducted") {
@@ -793,7 +789,6 @@ export const updateOrderStatus = async (req, res) => {
     // Cancellation stock handling
     if (status === "Cancelled") {
       if (isPrepaid(order) && order.paymentStatus === "paid") {
-        // keep reserved stock until the refund is completed
       } else if (order.inventoryStatus === "reserved") {
         await releaseReservedStock(order.items);
         order.inventoryStatus = "released";
@@ -847,9 +842,6 @@ export const updateOrderStatus = async (req, res) => {
   }
 };
 
-// --------------------------------------------------
-// ADMIN CONFIRMS OR REJECTS BANK TRANSFER
-// --------------------------------------------------
 
 export const updatePaymentStatus = async (req, res) => {
   let stockReserved = false;
