@@ -33,7 +33,6 @@ const CategoryManager = () => {
   const [deleteId, setDeleteId] = useState(null);
   const [saving, setSaving] = useState(false);
 
-  // Load products
   const loadProducts = useCallback(() => {
     fetch(`${API_URL}/products`)
       .then((r) => r.json())
@@ -50,7 +49,6 @@ const CategoryManager = () => {
       window.removeEventListener("admin:refresh", loadProducts);
   }, [loadProducts]);
 
-  // Product counts
   const counts = useMemo(
     () =>
       products.reduce((acc, p) => {
@@ -61,7 +59,6 @@ const CategoryManager = () => {
     [products]
   );
 
-  // Close add modal
   const closeModal = () => {
     setShow(false);
     setName("");
@@ -69,7 +66,6 @@ const CategoryManager = () => {
     setPreview("");
   };
 
-  // Add image preview
   const handleImageChange = (e) => {
     const file = e.target.files?.[0];
 
@@ -89,7 +85,6 @@ const CategoryManager = () => {
     setPreview(URL.createObjectURL(file));
   };
 
-  // Edit image preview
   const handleEditImageChange = (e) => {
     const file = e.target.files?.[0];
 

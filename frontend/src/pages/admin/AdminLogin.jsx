@@ -1,12 +1,24 @@
+
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { API } from "../../utils/api";
 import "./AdminLogin.css";
 
 const Icon = ({ d, size = 18 }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
-    <path d={d} fill="none" stroke="currentColor" strokeWidth="1.8"
-      strokeLinecap="round" strokeLinejoin="round" />
+  <svg
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    aria-hidden="true"
+  >
+    <path
+      d={d}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -22,51 +34,94 @@ const ICONS = {
 };
 
 const FEATURES = [
-  { icon: ICONS.orders, title: "Orders and payments", text: "Confirm transfers and handle refunds" },
-  { icon: ICONS.stock, title: "Stock and categories", text: "See what is running low" },
-  { icon: ICONS.coupon, title: "Coupons and customers", text: "Run offers and track spending" },
+  {
+    icon: ICONS.orders,
+    title: "Orders and payments",
+    text: "Confirm transfers and handle refunds",
+  },
+  {
+    icon: ICONS.stock,
+    title: "Stock and categories",
+    text: "See what is running low",
+  },
+  {
+    icon: ICONS.coupon,
+    title: "Coupons and customers",
+    text: "Run offers and track spending",
+  },
 ];
 
 const AdminLogin = () => {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ username: "", password: "" });
+
+  const [form, setForm] = useState({
+    username: "",
+    password: "",
+  });
+
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Redirect if admin is already logged in
   if (localStorage.getItem("adminToken")) {
     return <Navigate to="/admin" replace />;
   }
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  // Handle input changes
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    if (error) setError("");
+  };
+
+  // Handle admin login
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
+
     setError("");
     setLoading(true);
 
     try {
       const res = await fetch(`${API}/auth/admin/login`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(form),
       });
+
       const data = await res.json();
 
-      if (data.success) {
-        localStorage.setItem("adminToken", data.token);
-        navigate("/admin", { replace: true });
-      } else {
-        setError(data.message || "Login failed");
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Invalid username or password");
       }
-    } catch {
-      setError("Cannot reach the server");
+
+      if (!data.token) {
+        throw new Error("Login token was not received");
+      }
+
+      localStorage.setItem("adminToken", data.token);
+
+      navigate("/admin", { replace: true });
+    } catch (err) {
+      setError(err.message || "Cannot reach the server");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
     <div className="al">
+      {/* Left brand panel */}
+
       <aside className="al-side">
         <div className="al-brand">
           <span className="al-mark">S</span>
@@ -75,15 +130,22 @@ const AdminLogin = () => {
 
         <div className="al-pitch">
           <h1>Everything your store needs, in one panel.</h1>
-          <p>Track orders, confirm payments, manage stock and run coupons from one place.</p>
+
+          <p>
+            Track orders, confirm payments, manage stock and run
+            coupons from one place.
+          </p>
 
           <ul className="al-features">
-            {FEATURES.map((f) => (
-              <li key={f.title}>
-                <span className="al-feature-icon"><Icon d={f.icon} /></span>
+            {FEATURES.map((feature) => (
+              <li key={feature.title}>
+                <span className="al-feature-icon">
+                  <Icon d={feature.icon} />
+                </span>
+
                 <div>
-                  <strong>{f.title}</strong>
-                  <small>{f.text}</small>
+                  <strong>{feature.title}</strong>
+                  <small>{feature.text}</small>
                 </div>
               </li>
             ))}
@@ -96,24 +158,41 @@ const AdminLogin = () => {
         </div>
       </aside>
 
+      {/* Login panel */}
+
       <main className="al-main">
         <form className="al-card" onSubmit={handleSubmit}>
-          <div className="al-card-mark"><Icon d={ICONS.shield} size={22} /></div>
+          <div className="al-card-mark">
+            <Icon d={ICONS.shield} size={22} />
+          </div>
 
           <h2>Welcome back</h2>
-          <p className="al-sub">Sign in to open your dashboard.</p>
+
+          <p className="al-sub">
+            Sign in to open your dashboard.
+          </p>
+
+          {/* Error message */}
 
           {error && (
             <div className="al-error" role="alert">
               <Icon d={ICONS.alert} size={16} />
-              {error}
+              <span>{error}</span>
             </div>
           )}
 
+          {/* Username */}
+
           <div className="al-field">
-            <label htmlFor="admin-username">Username</label>
+            <label htmlFor="admin-username">
+              Username
+            </label>
+
             <div className="al-input">
-              <span className="al-input-icon"><Icon d={ICONS.user} /></span>
+              <span className="al-input-icon">
+                <Icon d={ICONS.user} />
+              </span>
+
               <input
                 id="admin-username"
                 type="text"
@@ -123,14 +202,23 @@ const AdminLogin = () => {
                 onChange={handleChange}
                 autoComplete="username"
                 required
+                disabled={loading}
               />
             </div>
           </div>
 
+          {/* Password */}
+
           <div className="al-field">
-            <label htmlFor="admin-password">Password</label>
+            <label htmlFor="admin-password">
+              Password
+            </label>
+
             <div className="al-input">
-              <span className="al-input-icon"><Icon d={ICONS.lock} /></span>
+              <span className="al-input-icon">
+                <Icon d={ICONS.lock} />
+              </span>
+
               <input
                 id="admin-password"
                 type={showPassword ? "text" : "password"}
@@ -140,25 +228,38 @@ const AdminLogin = () => {
                 onChange={handleChange}
                 autoComplete="current-password"
                 required
+                disabled={loading}
                 className="has-toggle"
               />
+
               <button
                 type="button"
                 className="al-toggle"
                 aria-pressed={showPassword}
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() =>
+                  setShowPassword((prev) => !prev)
+                }
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
           </div>
 
-          <button type="submit" className="al-submit" disabled={loading}>
+          {/* Submit */}
+
+          <button
+            type="submit"
+            className="al-submit"
+            disabled={loading}
+          >
             {loading ? "Signing in..." : "Sign in"}
+
             {!loading && <Icon d={ICONS.arrow} />}
           </button>
 
-          <p className="al-foot">© {new Date().getFullYear()} Admin Portal</p>
+          <p className="al-foot">
+            © {new Date().getFullYear()} Admin Portal
+          </p>
         </form>
       </main>
     </div>

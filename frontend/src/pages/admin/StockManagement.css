@@ -1,14 +1,14 @@
 
 /* =========================================
-   STOCK MANAGEMENT — PREMIUM ADMIN UI
+   STOCK MANAGEMENT — PREMIUM NEUTRAL THEME
 ========================================= */
 
 .stock-page {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  color: var(--a-text, #172554);
   min-width: 0;
+  color: #292720;
 }
 
 /* ---------- Heading ---------- */
@@ -23,7 +23,7 @@
 
 .stock-heading h1 {
   margin: 0;
-  color: #172554;
+  color: #292720;
   font-size: 25px;
   font-weight: 800;
   letter-spacing: -0.7px;
@@ -31,17 +31,17 @@
 
 .stock-heading p {
   margin: 6px 0 0;
-  color: #64748b;
+  color: #898276;
   font-size: 14px;
 }
 
 .stock-refresh {
   min-height: 42px;
   padding: 0 18px;
-  border: 1px solid #bfdbfe;
-  border-radius: 10px;
-  background: #eff6ff;
-  color: #1d4ed8;
+  border: 1px solid #d8c8ae;
+  border-radius: 8px;
+  background: #f5f0e8;
+  color: #8b7352;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -50,8 +50,8 @@
 }
 
 .stock-refresh:hover {
-  background: #dbeafe;
-  border-color: #93c5fd;
+  background: #eae0d0;
+  border-color: #c5b18f;
 }
 
 /* ---------- Summary cards ---------- */
@@ -70,10 +70,12 @@
   gap: 7px;
   min-width: 0;
   padding: 21px;
+
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  border: 1px solid #e7e2d9;
+  border-radius: 11px;
+
+  box-shadow: 0 4px 16px rgba(41, 39, 32, 0.035);
 }
 
 .stock-summary-card::after {
@@ -84,30 +86,30 @@
   width: 105px;
   height: 105px;
   border-radius: 50%;
-  background: var(--stock-tint, #2563eb);
-  opacity: 0.08;
+  background: var(--stock-tint, #a58b65);
+  opacity: 0.09;
 }
 
 .stock-summary-card:nth-child(1) {
-  --stock-tint: #2563eb;
+  --stock-tint: #a58b65;
 }
 
 .stock-summary-card:nth-child(2) {
-  --stock-tint: #0891b2;
+  --stock-tint: #8b7352;
 }
 
 .stock-summary-card:nth-child(3) {
-  --stock-tint: #16a34a;
+  --stock-tint: #397a57;
 }
 
 .stock-summary-card:nth-child(4) {
-  --stock-tint: #d97706;
+  --stock-tint: #b78336;
 }
 
 .stock-summary-card span {
   position: relative;
   z-index: 1;
-  color: #64748b;
+  color: #898276;
   font-size: 13px;
   font-weight: 600;
 }
@@ -115,7 +117,7 @@
 .stock-summary-card strong {
   position: relative;
   z-index: 1;
-  color: #172554;
+  color: #292720;
   font-size: 30px;
   line-height: 1.2;
   font-weight: 800;
@@ -126,12 +128,12 @@
 .stock-summary-card small {
   position: relative;
   z-index: 1;
-  color: #94a3b8;
+  color: #a29b8f;
   font-size: 12px;
 }
 
 .stock-summary-card.stock-warning strong {
-  color: #d97706;
+  color: #a47732;
 }
 
 /* ---------- Table container ---------- */
@@ -139,9 +141,9 @@
 .stock-table-card {
   overflow: hidden;
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  border: 1px solid #e7e2d9;
+  border-radius: 11px;
+  box-shadow: 0 4px 16px rgba(41, 39, 32, 0.035);
 }
 
 .stock-toolbar {
@@ -154,7 +156,7 @@
 
 .stock-toolbar h2 {
   margin: 0;
-  color: #172554;
+  color: #292720;
   font-size: 17px;
   font-weight: 750;
 }
@@ -165,10 +167,12 @@
   height: 42px;
   padding: 0 14px;
   box-sizing: border-box;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background: #f8fafc;
-  color: #172554;
+
+  border: 1px solid #e7e2d9;
+  border-radius: 8px;
+
+  background: #faf9f6;
+  color: #292720;
   font-family: inherit;
   font-size: 13px;
   outline: none;
@@ -176,13 +180,13 @@
 }
 
 .stock-toolbar input::placeholder {
-  color: #94a3b8;
+  color: #a29b8f;
 }
 
 .stock-toolbar input:focus {
   background: #fff;
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #bba582;
+  box-shadow: 0 0 0 3px rgba(165, 139, 101, 0.12);
 }
 
 /* ---------- Table ---------- */
@@ -206,16 +210,16 @@
 .stock-table td {
   padding: 15px 14px;
   text-align: left;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #efede8;
 }
 
 .stock-table th {
   padding-top: 13px;
   padding-bottom: 13px;
-  background: #f8fafc;
+  background: #f5f3ee;
   border-top: 0;
-  border-bottom: 1px solid #e2e8f0;
-  color: #64748b;
+  border-bottom: 1px solid #e7e2d9;
+  color: #898276;
   font-size: 11px;
   font-weight: 750;
   text-transform: uppercase;
@@ -231,7 +235,7 @@
 }
 
 .stock-table tbody tr:not(.stock-sizes-tr):hover {
-  background: #f8fbff;
+  background: #faf9f6;
 }
 
 /* ---------- Product ---------- */
@@ -249,14 +253,14 @@
   height: 54px;
   flex-shrink: 0;
   object-fit: cover;
-  border: 1px solid #e2e8f0;
-  border-radius: 9px;
-  background: #f8fafc;
+  border: 1px solid #e7e2d9;
+  border-radius: 8px;
+  background: #f7f5f0;
 }
 
 .stock-product strong {
   overflow: hidden;
-  color: #1e293b;
+  color: #292720;
   font-size: 13px;
   font-weight: 700;
   white-space: normal;
@@ -272,10 +276,12 @@
   min-width: 30px;
   padding: 5px 9px;
   box-sizing: border-box;
-  border: 1px solid #bfdbfe;
-  border-radius: 7px;
-  background: #eff6ff;
-  color: #1d4ed8;
+
+  border: 1px solid #e4d8c5;
+  border-radius: 6px;
+
+  background: #f5f0e8;
+  color: #8b7352;
   font-size: 12px;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -288,7 +294,7 @@
   align-items: center;
   gap: 7px;
   padding: 6px 10px;
-  border-radius: 7px;
+  border-radius: 6px;
   font-size: 11px;
   font-weight: 750;
   white-space: nowrap;
@@ -304,18 +310,18 @@
 }
 
 .stock-status-good {
-  background: #ecfdf3;
-  color: #15803d;
+  background: #edf5ef;
+  color: #397a57;
 }
 
 .stock-status-low {
-  background: #fffbeb;
-  color: #b45309;
+  background: #faf3e5;
+  color: #a47732;
 }
 
 .stock-status-out {
-  background: #fef2f2;
-  color: #b91c1c;
+  background: #faeeee;
+  color: #b64d48;
 }
 
 /* ---------- Update stock ---------- */
@@ -332,10 +338,12 @@
   height: 36px;
   padding: 0 10px;
   box-sizing: border-box;
-  border: 1px solid #dbe3ee;
-  border-radius: 8px;
+
+  border: 1px solid #e7e2d9;
+  border-radius: 7px;
+
   background: #fff;
-  color: #172554;
+  color: #292720;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -345,8 +353,8 @@
 
 .stock-update input:focus,
 .size-card-edit input:focus {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #bba582;
+  box-shadow: 0 0 0 3px rgba(165, 139, 101, 0.12);
 }
 
 .stock-update button,
@@ -354,26 +362,30 @@
   min-width: 54px;
   height: 36px;
   padding: 0 12px;
-  border: 0;
-  border-radius: 8px;
-  background: #2563eb;
+
+  border: 1px solid #292720;
+  border-radius: 7px;
+
+  background: #292720;
   color: #fff;
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: 0.2s ease;
 }
 
 .stock-update button:hover:not(:disabled),
 .size-card-edit button:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: #8b7352;
+  border-color: #8b7352;
 }
 
 .stock-update button:disabled,
 .size-card-edit button:disabled {
-  background: #e2e8f0;
-  color: #94a3b8;
+  background: #efede8;
+  color: #a29b8f;
+  border-color: #e7e2d9;
   cursor: not-allowed;
 }
 
@@ -385,10 +397,12 @@
   gap: 9px;
   min-height: 34px;
   padding: 0 11px;
-  border: 1px solid #bfdbfe;
-  border-radius: 8px;
-  background: #eff6ff;
-  color: #1d4ed8;
+
+  border: 1px solid #ded2bf;
+  border-radius: 7px;
+
+  background: #f5f0e8;
+  color: #8b7352;
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -397,15 +411,15 @@
 }
 
 .size-toggle:hover {
-  background: #dbeafe;
-  border-color: #93c5fd;
+  background: #eae0d0;
+  border-color: #c5b18f;
 }
 
 /* ---------- Expanded sizes ---------- */
 
 .stock-sizes-tr > td {
   padding: 18px 18px 20px 70px;
-  background: #f8fafc;
+  background: #faf9f6;
   border-top: 0;
 }
 
@@ -421,14 +435,15 @@
   gap: 12px;
   min-width: 0;
   padding: 14px;
+
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border: 1px solid #e7e2d9;
+  border-radius: 9px;
   transition: border-color 0.2s ease;
 }
 
 .size-card:hover {
-  border-color: #bfdbfe;
+  border-color: #cbbb9f;
 }
 
 .size-card-top {
@@ -446,9 +461,10 @@
   min-height: 29px;
   padding: 0 9px;
   box-sizing: border-box;
-  border-radius: 7px;
-  background: #eff6ff;
-  color: #1d4ed8;
+
+  border-radius: 6px;
+  background: #f5f0e8;
+  color: #8b7352;
   font-size: 12px;
   font-weight: 800;
 }
@@ -462,13 +478,13 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  color: #64748b;
+  color: #898276;
   font-size: 11px;
 }
 
 .size-card-meta b {
   margin-left: 3px;
-  color: #1e293b;
+  color: #292720;
   font-size: 12px;
   font-weight: 750;
 }
@@ -490,15 +506,15 @@
 .stock-loading {
   margin: 0;
   padding: 38px 20px;
-  color: #64748b;
+  color: #898276;
   text-align: center;
   font-size: 14px;
 }
 
 .stock-loading {
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
+  border: 1px solid #e7e2d9;
+  border-radius: 11px;
 }
 
 /* ---------- Responsive ---------- */
