@@ -12,7 +12,6 @@ import {
 
 import "./Item.css";
 
-// Convert strings, arrays and objects into searchable text
 const toText = (value) => {
   if (!value) return "";
 
@@ -37,7 +36,7 @@ const toText = (value) => {
   return String(value);
 };
 
-// Read category information from product fields
+
 const getProductText = (product) => {
   const fieldsText = Object.entries(product)
     .filter(([key]) =>
