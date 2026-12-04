@@ -441,7 +441,7 @@ export default function AdminOrders() {
                       <div className="od-customer">
                         <span className="av">{name.trim().charAt(0).toUpperCase()}</span>
                         <div>
-                          <strong>{name}</strong>
+                          <strong>{name}</strong><br></br>
                           {o.user?.email && <small>{o.user.email}</small>}
                         </div>
                       </div>

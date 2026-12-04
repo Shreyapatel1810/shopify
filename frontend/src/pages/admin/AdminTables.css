@@ -193,7 +193,8 @@ body:has(.od-tabs) {
 
 .od-customer {
   color: var(--od-text);
-  font-weight: 600;
+  font-weight: 800;
+
 }
 
 .od-muted {

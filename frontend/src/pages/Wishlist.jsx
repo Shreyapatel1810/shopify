@@ -30,7 +30,9 @@ export default function Wishlist() {
   // Preserve the order in which products were saved.
   const products = wishlistIds
     .map((id) =>
-      all_product.find((product) => String(product._id) === String(id))
+      all_product.find(
+        (product) => String(product._id) === String(id)
+      )
     )
     .filter(Boolean);
 
@@ -38,9 +40,17 @@ export default function Wishlist() {
     return (
       <main className="wishlist wishlist-state container">
         <HeartBadge />
-        <span className="wishlist-eyebrow">YOUR PERSONAL COLLECTION</span>
+
+        <span className="wishlist-eyebrow">
+          YOUR PERSONAL COLLECTION
+        </span>
+
         <h1>Your wishlist</h1>
-        <p>Please log in to see the products you've saved.</p>
+
+        <p>
+          Please log in to see the products you've saved.
+        </p>
+
         <Link to="/login" className="wishlist-action">
           Log in <span>→</span>
         </Link>
@@ -52,8 +62,12 @@ export default function Wishlist() {
     return (
       <main className="wishlist wishlist-state container">
         <div className="wishlist-loader" />
+
         <h1>Loading your wishlist</h1>
-        <p>Just a moment while we find your saved products.</p>
+
+        <p>
+          Just a moment while we find your saved products.
+        </p>
       </main>
     );
   }
@@ -62,12 +76,18 @@ export default function Wishlist() {
     return (
       <main className="wishlist wishlist-state container">
         <HeartBadge />
-        <span className="wishlist-eyebrow">YOUR PERSONAL COLLECTION</span>
+
+        <span className="wishlist-eyebrow">
+          YOUR PERSONAL COLLECTION
+        </span>
+
         <h1>Your wishlist is empty</h1>
+
         <p>
-          Keep track of the pieces you love. Tap the heart on any product to
-          save it here.
+          Keep track of the pieces you love. Tap the heart on
+          any product to save it here.
         </p>
+
         <Link to="/shop" className="wishlist-action">
           Explore collection <span>→</span>
         </Link>
@@ -78,21 +98,32 @@ export default function Wishlist() {
   return (
     <main className="wishlist container">
       <header className="wishlist-head">
-        <div>
-          <span className="wishlist-eyebrow">YOUR PERSONAL COLLECTION</span>
+        <div className="wishlist-heading">
+          <span className="wishlist-eyebrow">
+            YOUR PERSONAL COLLECTION
+          </span>
+
           <h1>My Wishlist</h1>
+
           <p>Pieces you've saved for another day.</p>
         </div>
 
         <div className="wishlist-count">
           <strong>{products.length}</strong>
-          <span>{products.length === 1 ? "SAVED ITEM" : "SAVED ITEMS"}</span>
+
+          <span>
+            {products.length === 1 ? "SAVED ITEM" : "SAVED ITEMS"}
+          </span>
         </div>
       </header>
 
       <div className="wishlist-toolbar">
         <span>YOUR SAVED PRODUCTS</span>
-        <span>{products.length} {products.length === 1 ? "product" : "products"}</span>
+
+        <span>
+          {products.length}{" "}
+          {products.length === 1 ? "product" : "products"}
+        </span>
       </div>
 
       <div className="wishlist-grid">
@@ -111,7 +142,14 @@ export default function Wishlist() {
       </div>
 
       <div className="wishlist-bottom">
-        <p>Found something you love? Keep exploring.</p>
+        <div>
+          <span className="wishlist-bottom-label">
+            KEEP DISCOVERING
+          </span>
+
+          <p>Found something you love? Keep exploring.</p>
+        </div>
+
         <Link to="/shop" className="wishlist-continue">
           Continue shopping <span>→</span>
         </Link>
