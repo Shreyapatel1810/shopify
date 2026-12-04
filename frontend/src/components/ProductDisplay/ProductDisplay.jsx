@@ -31,6 +31,11 @@ const ProductDisplay = (props) => {
     setLive(null);
   }, [product?._id, product?.stock, product?.sizes]);
 
+  useEffect(() => {
+  setSize("M");
+  setActive(0);
+}, [product?._id]);
+
   if (!product) return <p className="container">Loading...</p>;
 
   const images = getImages(product).map(toSrc);

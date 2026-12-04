@@ -1,70 +1,224 @@
-/* longhand padding keeps the container's side gutter */
+
+/* =====================================
+   RELATED PRODUCTS - PREMIUM EDITORIAL
+===================================== */
+
 .relatedproducts {
-    padding-top: 48px;
-    padding-bottom: 80px;
+    padding-top: 65px;
+    padding-bottom: 85px;
 }
 
-/* ---------- section header ---------- */
+/* HEADER */
+
 .rp-head {
-    margin-bottom: 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.rp-heading-content {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.rp-eyebrow {
+    color: #9c8061;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
 }
 
 .rp-head h2 {
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--color-text);
+    margin: 0;
+    color: #292720;
+    font-family: Georgia, serif;
+    font-size: clamp(29px, 4vw, 42px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -1px;
 }
 
-.rp-bar {
-    display: block;
-    width: 48px;
-    height: 4px;
-    margin: 14px 0 12px;
-    border-radius: var(--radius-pill);
-    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+.rp-head h2 span {
+    color: #9c8061;
+    font-style: italic;
 }
 
 .rp-head p {
-    font-size: 16px;
-    color: var(--color-text-muted);
+    margin: 0;
+    color: #77736c;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-/* ---------- product card ---------- */
-.rp-card {
-    display: flex;
-    flex-direction: column;
+/* EXPLORE LINK */
+
+.rp-view-all {
+    display: inline-flex;
+    align-items: center;
     gap: 12px;
-    padding: 10px 10px 14px;
-    background: #fff;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    flex-shrink: 0;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #b69a79;
+    color: #292720;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.rp-view-all span {
+    font-size: 17px;
+    transition: transform 0.25s ease;
+}
+
+.rp-view-all:hover {
+    color: #9c8061;
+}
+
+.rp-view-all:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* DIVIDER */
+
+.rp-divider {
+    width: 100%;
+    height: 1px;
+    margin-bottom: 30px;
+    background: #e8e3dc;
+}
+
+.rp-divider span {
+    display: block;
+    width: 65px;
+    height: 1px;
+    background: #9c8061;
+}
+
+/* PRODUCT GRID */
+
+.rp-grid {
+    align-items: start;
+}
+
+.rp-card {
+    min-width: 0;
+    animation: rp-appear 0.65s ease both;
+    animation-delay: var(--rp-delay, 0s);
+    transition: transform 0.3s ease;
 }
 
 .rp-card:hover {
-    border-color: rgba(var(--brand-rgb), 0.35);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-3px);
+    transform: translateY(-5px);
 }
 
-/* ---------- mobile ---------- */
-@media (max-width: 640px) {
+/* Keep the existing Item component's appearance,
+   but remove the old outer card styling. */
+
+.rp-card > * {
+    height: 100%;
+}
+
+/* BOTTOM NOTE */
+
+.rp-bottom-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 48px;
+    color: #9c8061;
+}
+
+.rp-bottom-note span {
+    font-size: 12px;
+}
+
+.rp-bottom-note p {
+    margin: 0;
+    color: #8a857d;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-align: center;
+}
+
+/* ANIMATION */
+
+@keyframes rp-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
     .relatedproducts {
-        padding-top: 32px;
-        padding-bottom: 56px;
+        padding-top: 45px;
+        padding-bottom: 60px;
+    }
+
+    .rp-head {
+        align-items: flex-start;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+    .relatedproducts {
+        padding-top: 35px;
+        padding-bottom: 50px;
+    }
+
+    .rp-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 23px;
+    }
+
+    .rp-head h2 {
+        font-size: 31px;
     }
 
     .rp-head p {
-        font-size: 14px;
+        font-size: 13px;
+    }
+
+    .rp-divider {
+        margin-bottom: 22px;
+    }
+
+    .rp-bottom-note {
+        margin-top: 35px;
+        gap: 9px;
+    }
+
+    .rp-bottom-note p {
+        font-size: 8px;
+        letter-spacing: 1.5px;
     }
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
     .rp-card {
+        animation: none;
         transition: none;
     }
+
     .rp-card:hover {
         transform: none;
     }

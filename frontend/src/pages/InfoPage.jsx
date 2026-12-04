@@ -1,13 +1,15 @@
+
 import { useParams, Link, Navigate } from "react-router-dom";
 import "./InfoPage.css";
 
 const STORE = "Shopify";
-const EMAIL = "support@example.com";   // apna real email
-const PHONE = "+91 00000 00000";       // apna real number
+const EMAIL = "support@example.com";
+const PHONE = "+91 00000 00000";
 
 const PAGES = {
   about: {
     title: "About us",
+    eyebrow: "THE STORY BEHIND THE STORE",
     intro: `${STORE} offers simple, well-made essentials for men, women and kids.`,
     sections: [
       { h: "Our story", p: "We started with one idea: good clothes should be easy to find and fair in price. Every product is chosen for quality, fit and comfort." },
@@ -16,15 +18,17 @@ const PAGES = {
   },
   contact: {
     title: "Contact us",
-    intro: "We usually reply within one working day.",
+    eyebrow: "WE'RE HERE TO HELP",
+    intro: "Have a question about an order or product? We'd love to hear from you.",
     sections: [
       { h: "Get in touch", list: [`Email: ${EMAIL}`, `Phone: ${PHONE}`, "Hours: Mon to Sat, 10 AM to 6 PM"] },
-      { h: "Order help", p: "Keep your order number ready (you can find it in My Orders and in your confirmation email)." },
+      { h: "Order help", p: "Keep your order number ready. You can find it in My Orders and in your confirmation email." },
     ],
   },
   returns: {
     title: "Returns & refunds",
-    intro: "Not happy with your order? Here is how returns work.",
+    eyebrow: "SHOP WITH CONFIDENCE",
+    intro: "Not happy with your order? Here's everything you need to know about returns and refunds.",
     sections: [
       { h: "Return window", p: "You can request a return within 7 days of delivery. The item must be unused, with tags and original packaging." },
       { h: "How to return", list: ["Open My Orders and pick the delivered order", `Or email ${EMAIL} with your order number`, "We confirm and arrange the pickup"] },
@@ -34,7 +38,8 @@ const PAGES = {
   },
   shipping: {
     title: "Shipping policy",
-    intro: "Free shipping on every order.",
+    eyebrow: "DELIVERY INFORMATION",
+    intro: "We make getting your favourite styles simple with free shipping on every order.",
     sections: [
       { h: "Delivery time", p: "Orders are packed within 1 to 2 working days. Delivery takes about 3 to 7 working days depending on your pincode." },
       { h: "Tracking", p: "You get an email when your order is shipped and when it is delivered. You can also check the status in My Orders." },
@@ -43,7 +48,8 @@ const PAGES = {
   },
   privacy: {
     title: "Privacy policy",
-    intro: "How we handle your information.",
+    eyebrow: "YOUR PRIVACY MATTERS",
+    intro: "Your trust matters to us. Here's how we handle your personal information.",
     sections: [
       { h: "What we collect", p: "Your name, email, delivery address, phone number and order history, so we can process and deliver your orders." },
       { h: "How we use it", list: ["To process and deliver orders", "To send order and account emails", "To improve the store"] },
@@ -53,7 +59,8 @@ const PAGES = {
   },
   terms: {
     title: "Terms & conditions",
-    intro: "Please read these before ordering.",
+    eyebrow: "PLEASE READ BEFORE ORDERING",
+    intro: "These terms help make shopping with us clear and straightforward.",
     sections: [
       { h: "Orders", p: "An order is confirmed after we accept it. We may cancel an order if an item is out of stock or the details look wrong, and we refund any payment made." },
       { h: "Prices", p: "Prices are in Indian rupees and can change without notice. The price you see at checkout is the price you pay." },
@@ -70,35 +77,68 @@ export default function InfoPage() {
   if (!page) return <Navigate to="/" replace />;
 
   return (
-    <div className="info container">
-      <nav className="info-tabs" aria-label="Info pages">
+    <main className="info container">
+      <div className="info-heading">
+        <span className="info-eyebrow">{page.eyebrow}</span>
+        <h1>{page.title}</h1>
+        <p className="info-intro">{page.intro}</p>
+      </div>
+
+      <nav className="info-tabs" aria-label="Information pages">
         {Object.entries(PAGES).map(([key, p]) => (
-          <Link key={key} to={`/info/${key}`} className={key === slug ? "on" : ""}>
+          <Link
+            key={key}
+            to={`/info/${key}`}
+            className={key === slug ? "on" : ""}
+            aria-current={key === slug ? "page" : undefined}
+          >
             {p.title}
           </Link>
         ))}
       </nav>
 
-      <article className="info-body">
-        <h1>{page.title}</h1>
-        <p className="info-intro">{page.intro}</p>
+      <div className="info-layout">
+        <article className="info-body">
+          {page.sections.map((section, index) => (
+            <section className="info-section" key={section.h}>
+              <span className="info-section-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-        {page.sections.map((s) => (
-          <section key={s.h}>
-            <h2>{s.h}</h2>
-            {s.p && <p>{s.p}</p>}
-            {s.list && (
-              <ul>
-                {s.list.map((x) => <li key={x}>{x}</li>)}
-              </ul>
-            )}
-          </section>
-        ))}
+              <div className="info-section-content">
+                <h2>{section.h}</h2>
 
-        <p className="info-note">
-          Questions? Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        </p>
-      </article>
-    </div>
+                {section.p && <p>{section.p}</p>}
+
+                {section.list && (
+                  <ul>
+                    {section.list.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          ))}
+        </article>
+
+        <aside className="info-help">
+          <span className="info-help-label">NEED A HAND?</span>
+          <h2>We're happy to help.</h2>
+          <p>
+            Our support team is here for questions about products, orders,
+            shipping and returns.
+          </p>
+
+          <a className="info-help-link" href={`mailto:${EMAIL}`}>
+            Email our team <span>↗</span>
+          </a>
+
+          <a className="info-help-phone" href={`tel:${PHONE.replace(/\s/g, "")}`}>
+            {PHONE}
+          </a>
+        </aside>
+      </div>
+    </main>
   );
 }

@@ -8,8 +8,8 @@ export default function Shop() {
   return (
     <div>
       <Hero />
-      <AllProducts />
       <CategoryShowcase />
+      <AllProducts />
       <NewCollection />
     </div>
   )

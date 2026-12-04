@@ -1,43 +1,178 @@
+
 .descriptionbox {
-    margin-top: 72px;
-    margin-bottom: 72px;
+    margin-top: 85px;
+    margin-bottom: 85px;
+}
+
+.descriptionbox-heading {
+    margin-bottom: 28px;
+}
+
+.descriptionbox-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: #9a8064;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.descriptionbox-heading h2 {
+    margin: 0;
+    color: #25231f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
 }
 
 .descriptionbox-navigator {
     display: flex;
+    align-items: stretch;
+    gap: 30px;
+    border-bottom: 1px solid #e7e2da;
 }
 
 .descriptionbox-nav-box {
-    padding: 14px 28px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-bottom: none;
-    font-size: 16px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 2px 17px;
+    border: none;
+    background: transparent;
+    color: #89847b;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.descriptionbox-nav-box::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: #28251f;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.descriptionbox-nav-box.active {
+    color: #25231f;
+}
+
+.descriptionbox-nav-box.active::after {
+    transform: scaleX(1);
+}
+
+.descriptionbox-nav-box:hover {
+    color: #25231f;
+}
+
+.descriptionbox-review-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: #eeeae3;
+    color: #6e6253;
+    font-size: 10px;
     font-weight: 700;
-    color: var(--color-text);
-}
-
-.descriptionbox-nav-box:first-child {
-    border-top-left-radius: var(--radius-sm);
-}
-
-.descriptionbox-nav-box:last-child {
-    border-top-right-radius: var(--radius-sm);
-    border-left: none;
-}
-
-.descriptionbox-nav-box.fade {
-    background: var(--color-surface-alt);
-    color: var(--color-text-muted);
 }
 
 .descriptionbox-description {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: clamp(20px, 4vw, 40px);
-    border: 1px solid var(--color-border);
-    border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
-    color: var(--color-text-muted);
-    line-height: 1.7;
+    min-height: 170px;
+    padding: clamp(24px, 4vw, 42px) 0;
+    color: #6f6a61;
+    line-height: 1.9;
+}
+
+.descriptionbox-content {
+    max-width: 850px;
+    animation: descriptionbox-fade 0.3s ease;
+}
+
+.descriptionbox-content-label {
+    display: block;
+    margin-bottom: 14px;
+    color: #9a8064;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.descriptionbox-content p {
+    margin: 0;
+    color: #6f6a61;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.descriptionbox-reviews {
+    width: 100%;
+    animation: descriptionbox-fade 0.3s ease;
+}
+
+.descriptionbox-nav-box:focus-visible {
+    outline: 2px solid #9a8064;
+    outline-offset: 5px;
+}
+
+@keyframes descriptionbox-fade {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .descriptionbox {
+        margin-top: 55px;
+        margin-bottom: 55px;
+    }
+
+    .descriptionbox-heading {
+        margin-bottom: 20px;
+    }
+
+    .descriptionbox-navigator {
+        gap: 24px;
+    }
+
+    .descriptionbox-nav-box {
+        padding: 13px 1px 15px;
+        font-size: 12px;
+    }
+
+    .descriptionbox-description {
+        padding: 25px 0;
+    }
+
+    .descriptionbox-content p {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .descriptionbox-content,
+    .descriptionbox-reviews {
+        animation: none;
+    }
+
+    .descriptionbox-nav-box::after {
+        transition: none;
+    }
 }

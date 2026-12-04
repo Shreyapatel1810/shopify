@@ -1,75 +1,291 @@
-import React, { useContext, useEffect, useRef, useState } from 'react'
-import './Item.css';
-import { Link } from 'react-router-dom';
-import { getThumb } from '../../utils/imageUtils';
-import { ShopContext } from '../../context/ShopContext';
+
+import React, { useContext, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+import { getThumb } from "../../utils/imageUtils";
+import { ShopContext } from "../../context/ShopContext";
+import {
+  ADULT_SIZES,
+  KID_SIZES,
+  isKidSlug,
+} from "../../utils/sizes";
+
+import "./Item.css";
+
+// Convert strings, arrays and objects into searchable text
+const toText = (value) => {
+  if (!value) return "";
+
+  if (typeof value === "string") return value;
+
+  if (Array.isArray(value)) {
+    return value.map(toText).join(" ");
+  }
+
+  if (typeof value === "object") {
+    return [
+      value.slug,
+      value.name,
+      value.title,
+      value.category,
+      value.label,
+    ]
+      .map(toText)
+      .join(" ");
+  }
+
+  return String(value);
+};
+
+// Read category information from product fields
+const getProductText = (product) => {
+  const fieldsText = Object.entries(product)
+    .filter(([key]) =>
+      /categ|gender|age|type|tag|section|collection/i.test(key)
+    )
+    .map(([, value]) => toText(value))
+    .join(" ");
+
+  return `${fieldsText} ${product.name || ""}`;
+};
 
 const Item = (props) => {
-  const thumb = getThumb(props);
-  const { isWishlisted, toggleWishlist } = useContext(ShopContext);
-  const liked = isWishlisted(props._id);
+  const { _id, name, price, stock } = props;
 
-  // reveal when the card scrolls into view
-  const ref = useRef(null);
-  const [shown, setShown] = useState(false);
+  const {
+    addTocart,
+    wishlistIds = [],
+    toggleWishlist,
+  } = useContext(ShopContext);
+
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
+  const [selectedSize, setSelectedSize] = useState(ADULT_SIZES[1]);
+  const [adding, setAdding] = useState(false);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
+  // Detect whether this product belongs to Kids
+  const categoryText = getProductText(props);
+  const kidsProduct = isKidSlug(categoryText);
+
+  const sizes = kidsProduct ? KID_SIZES : ADULT_SIZES;
+
+  // Check wishlist using the IDs from ShopContext
+  const isWishlisted = wishlistIds.some(
+    (id) => String(id) === String(_id)
+  );
+
+  const numericStock = Number(stock ?? 0);
+  const isSoldOut = numericStock <= 0;
+
+  const productImage = getThumb(props);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    setQuickAddOpen(false);
+    setSelectedSize(kidsProduct ? KID_SIZES[0] : ADULT_SIZES[1]);
+    setFeedback("");
+    setAdding(false);
+    setWishlistLoading(false);
+    setImageLoaded(false);
+    setImageError(false);
+  }, [_id, kidsProduct]);
+
+  // Add or remove product from wishlist
+  const handleWishlist = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (wishlistLoading) return;
+
+    setWishlistLoading(true);
+
+    try {
+      await toggleWishlist(_id);
+    } catch (error) {
+      console.error("Wishlist button error:", error);
+    } finally {
+      setWishlistLoading(false);
+    }
+  };
+
+  // Open or close Quick Add
+  const toggleQuickAdd = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (isSoldOut) return;
+
+    setQuickAddOpen((previous) => !previous);
+    setFeedback("");
+  };
+
+  // Add product to cart
+  const handleQuickAdd = async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (adding || isSoldOut) return;
+
+    if (!selectedSize) {
+      setFeedback("Please select a size.");
+      return;
+    }
+
+    setAdding(true);
+    setFeedback("");
+
+    try {
+      const result = await addTocart(_id, selectedSize);
+
+      if (result === false) {
+        setFeedback("Could not add this item. Please try again.");
+      } else {
+        setFeedback(`${selectedSize} added to your bag`);
+      }
+    } catch (error) {
+      console.error("Quick add error:", error);
+      setFeedback("Something went wrong. Please try again.");
+    } finally {
+      setAdding(false);
+    }
+  };
 
   return (
-    <div
-      ref={ref}
-      className={`item-card ${shown ? "item-in" : ""}`}
-      style={props.style}
-    >
-      <Link to={`/product/${props._id}`} className="item" onClick={() => window.scrollTo(0, 0)}>
-        <div className="item-image">
-          {thumb ? (
-            <img src={thumb} alt={props.name} loading="lazy" />
-          ) : (
-            <span>No image</span>
-          )}
-        </div>
-        <div className="item-info">
-          <p className="item-name">{props.name}</p>
-          <div className="item-price">
-            <span className="item-price-new">₹{Number(props.price).toFixed(2)}</span>
+    <article className="item-card item-visible">
+      <div className="item-image-wrap">
+        {!imageLoaded && !imageError && (
+          <div className="item-image-skeleton" />
+        )}
+
+        {imageError || !productImage ? (
+          <div className="item-image-error">
+            Image unavailable
           </div>
-        </div>
-      </Link>
+        ) : (
+          <Link
+            to={`/product/${_id}`}
+            className="item-image-link"
+            aria-label={`View ${name}`}
+          >
+            <img
+              src={productImage}
+              alt={name || "Product"}
+              className={`item-image ${imageLoaded ? "loaded" : ""}`}
+              loading="lazy"
+              onLoad={() => setImageLoaded(true)}
+              onError={() => setImageError(true)}
+            />
+          </Link>
+        )}
 
-      <button
-        type="button"
-        className={`item-heart ${liked ? "liked" : ""}`}
-        aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
-        aria-pressed={liked}
-        onClick={() => toggleWishlist(props._id)}
-      >
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <path
-            d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.5 1.1 4.3 2.4h2.6c.8-1.3 2.3-2.4 4.3-2.4 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"
-            fill={liked ? "currentColor" : "none"}
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-    </div>
-  )
-}
+        {isSoldOut && (
+          <span className="item-sold-out">Sold Out</span>
+        )}
 
-export default Item
+        {/* Wishlist button */}
+        <button
+          type="button"
+          className={`item-wishlist-btn ${
+            isWishlisted ? "active" : ""
+          }`}
+          onClick={handleWishlist}
+          disabled={wishlistLoading}
+          aria-label={
+            isWishlisted
+              ? "Remove from wishlist"
+              : "Add to wishlist"
+          }
+          aria-pressed={isWishlisted}
+        >
+          {isWishlisted ? "♥" : "♡"}
+        </button>
+
+        {/* Quick Add button */}
+        <button
+          type="button"
+          className="item-quick-add-trigger"
+          onClick={toggleQuickAdd}
+          disabled={isSoldOut}
+        >
+          {isSoldOut
+            ? "Sold Out"
+            : quickAddOpen
+            ? "Close"
+            : "Quick Add +"}
+        </button>
+
+        {/* Quick Add panel */}
+        {quickAddOpen && !isSoldOut && (
+          <div
+            className="item-quick-add-panel"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="item-quick-add-heading">
+              <span>Select Size</span>
+              <span>{kidsProduct ? "Kids" : "Adult"}</span>
+            </div>
+
+            <div className="item-size-options">
+              {sizes.map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  className={`item-size-option ${
+                    selectedSize === size ? "selected" : ""
+                  }`}
+                  onClick={() => {
+                    setSelectedSize(size);
+                    setFeedback("");
+                  }}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="item-add-to-bag"
+              onClick={handleQuickAdd}
+              disabled={adding}
+            >
+              {adding ? "Adding..." : "ADD TO BAG"}
+            </button>
+
+            {feedback && (
+              <p className="item-quick-add-feedback">
+                {feedback}
+              </p>
+            )}
+          </div>
+        )}
+
+        <Link
+          to={`/product/${_id}`}
+          className="item-view-overlay"
+          aria-label={`View ${name}`}
+        >
+          View Product
+        </Link>
+      </div>
+
+      {/* Product information */}
+      <div className="item-info">
+        <Link
+          to={`/product/${_id}`}
+          className="item-name"
+        >
+          {name}
+        </Link>
+
+        <p className="item-price">
+          ₹{Number(price || 0).toLocaleString("en-IN")}
+        </p>
+      </div>
+    </article>
+  );
+};
+
+export default Item;

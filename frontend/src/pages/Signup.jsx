@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom';
-import API_URL from '../utils/api';
-import toast from 'react-hot-toast';
-import '../style/Login.css';
+
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import API_URL from "../utils/api";
+import toast from "react-hot-toast";
+import "../style/Login.css";
 
 export default function Signup() {
   const [name, setName] = useState("");
@@ -22,17 +23,34 @@ export default function Signup() {
 
     if (!cleanName) return toast.error("Please enter your name");
     if (!cleanEmail) return toast.error("Please enter your email");
-    if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) return toast.error("Enter a valid email address");
+
+    if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) {
+      return toast.error("Enter a valid email address");
+    }
+
     if (!password) return toast.error("Please enter your password");
-    if (password.length < 6) return toast.error("Password must be at least 6 characters");
-    if (!agreed) return toast.error("Please accept the terms and privacy policy");
+
+    if (password.length < 6) {
+      return toast.error("Password must be at least 6 characters");
+    }
+
+    if (!agreed) {
+      return toast.error("Please accept the terms and privacy policy");
+    }
 
     setLoading(true);
+
     try {
       const response = await fetch(`${API_URL}/auth/signup`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: cleanName, email: cleanEmail, password }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          password,
+        }),
       });
 
       const data = await response.json();
@@ -48,7 +66,10 @@ export default function Signup() {
       setEmail("");
       setPassword("");
       setAgreed(false);
-      navigate("/verify", { state: { email: cleanEmail } });
+
+      navigate("/verify", {
+        state: { email: cleanEmail },
+      });
     } catch (error) {
       console.error("Signup error:", error);
       toast.error("Server connection failed");
@@ -57,13 +78,12 @@ export default function Signup() {
     }
   };
 
-
   return (
-    <div className="login">
-      <div className="signup-glow"></div>
+    <div className="login signup-page">
+      <div className="signup-glow" />
 
       <form
-        className="login-container"
+        className="login-container signup-container"
         onSubmit={handleSignup}
         noValidate
       >
@@ -81,42 +101,47 @@ export default function Signup() {
 
         <div className="login-fields">
           <div className="signup-field">
-            <label>Your Name</label>
-
+            <label htmlFor="signup-name">Your Name</label>
             <input
+              id="signup-name"
               type="text"
               placeholder="Enter your full name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              autoComplete="name"
             />
           </div>
 
           <div className="signup-field">
-            <label>Email Address</label>
-
+            <label htmlFor="signup-email">Email Address</label>
             <input
+              id="signup-email"
               type="email"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
             />
           </div>
 
           <div className="signup-field">
-            <label>Password</label>
+            <label htmlFor="signup-password">Password</label>
 
             <div className="password-field">
               <input
+                id="signup-password"
                 type={showPassword ? "text" : "password"}
                 placeholder="Create a password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="new-password"
               />
 
               <button
                 type="button"
                 className="password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
@@ -141,7 +166,9 @@ export default function Signup() {
           className="btn btn-primary login-submit"
           disabled={loading}
         >
-          {loading ? "Creating account..." : "Create Account"}
+          <span>
+            {loading ? "Creating account..." : "Create Account"}
+          </span>
           {!loading && <span>→</span>}
         </button>
 
@@ -151,10 +178,10 @@ export default function Signup() {
         </p>
 
         <div className="signup-security">
-          🔒 Your information is securely protected
+          <span>🔒</span>
+          Your information is securely protected
         </div>
       </form>
     </div>
   );
-
 }

@@ -1,54 +1,62 @@
+
 .bredcrums {
     display: flex;
-    flex-wrap: nowrap;
     align-items: center;
-    gap: 6px;
-    padding-top: 28px;
-    padding-bottom: 8px;
-    color: var(--color-text-muted);
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: capitalize;
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-width: 0;
+    padding-top: 25px;
+    padding-bottom: 12px;
+    color: #898278;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .bredcrums a {
     flex-shrink: 0;
-    padding: 6px 12px;
-    margin-left: -12px;
-    border-radius: var(--radius-pill);
-    transition: color 0.2s, background 0.2s;
+    padding: 4px 0;
+    color: #898278;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .bredcrums a:hover {
-    color: var(--brand);
-    background: rgba(var(--brand-rgb), 0.08);
-}
-
-/* only the first link sits flush with the page edge */
-.bredcrums a ~ a {
-    margin-left: 0;
+    color: #9a8064;
 }
 
 .bredcrums-sep {
     flex-shrink: 0;
-    color: var(--color-text-faint);
+    color: #c1b9ad;
 }
 
-/* current page: soft blue pill, cut off with … when the name is long */
-.bredcrums span[aria-current] {
+.bredcrums-current {
     min-width: 0;
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    background: rgba(var(--brand-rgb), 0.1);
-    color: var(--brand);
     overflow: hidden;
+    color: #292722;
+    font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
+    letter-spacing: 0.035em;
 }
 
 @media (max-width: 520px) {
     .bredcrums {
-        padding-top: 20px;
-        font-size: 13px;
+        gap: 7px;
+        padding-top: 18px;
+        padding-bottom: 9px;
+        font-size: 10px;
+    }
+
+    .bredcrums-sep {
+        width: 11px;
+        height: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bredcrums a {
+        transition: none;
     }
 }

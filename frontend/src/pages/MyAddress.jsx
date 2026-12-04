@@ -1,7 +1,8 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import "./Checkout.css";
+import "../style/Address.css";
 import API_URL from "../utils/api";
 import useAddresses from "../utils/useAddresses";
 import AddressModal from "./AddressModal";
@@ -30,11 +31,19 @@ export default function MyAddresses() {
 
   const makeDefault = async (id) => {
     try {
-      const res = await fetch(`${API_URL}/addresses/${id}/default`, { method: "PUT", headers });
+      const res = await fetch(`${API_URL}/addresses/${id}/default`, {
+        method: "PUT",
+        headers,
+      });
+
       const data = await res.json();
-      if (!data.success) return toast.error(data.message || "Could not update");
+
+      if (!data.success) {
+        return toast.error(data.message || "Could not update");
+      }
+
       toast.success("Default address updated");
-      reload();
+      await reload();
     } catch {
       toast.error("Server connection failed");
     }
@@ -42,68 +51,136 @@ export default function MyAddresses() {
 
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this address?")) return;
+
     try {
-      const res = await fetch(`${API_URL}/addresses/${id}`, { method: "DELETE", headers });
+      const res = await fetch(`${API_URL}/addresses/${id}`, {
+        method: "DELETE",
+        headers,
+      });
+
       const data = await res.json();
-      if (!data.success) return toast.error(data.message || "Could not delete");
+
+      if (!data.success) {
+        return toast.error(data.message || "Could not delete");
+      }
+
       toast.success("Address deleted");
-      reload();
+      await reload();
     } catch {
       toast.error("Server connection failed");
     }
   };
 
   return (
-    <div className="checkout container">
-      <div className="addr-head">
-        <h1>My Addresses ({addresses.length})</h1>
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={() => setModal({ open: true, address: null })}
-        >
-          + Add new address
-        </button>
-      </div>
-
-      {loading && <p>Loading your addresses...</p>}
-
-      {!loading && addresses.length === 0 && (
-        <p className="addr-empty">You haven't saved any address yet.</p>
-      )}
-
-      <div className="addr-grid">
-        {addresses.map((a) => (
-          <div key={a._id} className="addr-card addr-card-static">
-            <div className="addr-body">
-              <div>
-                <strong>{a.fullName}</strong>{" "}
-                <span className="addr-tag">{a.label}</span>
-                {a.isDefault && <span className="addr-tag addr-tag-default">Default</span>}
-              </div>
-              <p>
-                {a.line1}
-                {a.line2 ? `, ${a.line2}` : ""}
-              </p>
-              <p>{a.city}, {a.state} - {a.pincode}</p>
-              <p>Phone: {a.phone}</p>
-
-              <div className="addr-actions">
-                <button type="button" className="addr-link" onClick={() => setModal({ open: true, address: a })}>
-                  Edit
-                </button>
-                {!a.isDefault && (
-                  <button type="button" className="addr-link" onClick={() => makeDefault(a._id)}>
-                    Set as default
-                  </button>
-                )}
-                <button type="button" className="addr-link addr-link-danger" onClick={() => handleDelete(a._id)}>
-                  Delete
-                </button>
-              </div>
-            </div>
+    <main className="my-addresses">
+      <div className="my-addresses-inner">
+        <header className="addresses-header">
+          <div>
+            <span className="addresses-eyebrow">YOUR ACCOUNT</span>
+            <h1>My Addresses</h1>
+            <p>Manage your saved delivery addresses.</p>
           </div>
-        ))}
+
+          <button
+            type="button"
+            className="addresses-add-btn"
+            onClick={() => setModal({ open: true, address: null })}
+          >
+            <span>+</span> Add new address
+          </button>
+        </header>
+
+        <div className="addresses-divider" />
+
+        <div className="addresses-section-heading">
+          <h2>Saved addresses</h2>
+          <span>{addresses.length} {addresses.length === 1 ? "ADDRESS" : "ADDRESSES"}</span>
+        </div>
+
+        {loading && (
+          <div className="addresses-state">
+            <p>Loading your addresses...</p>
+          </div>
+        )}
+
+        {!loading && addresses.length === 0 && (
+          <div className="addresses-empty">
+            <div className="addresses-empty-icon">⌖</div>
+            <h3>No saved addresses yet</h3>
+            <p>Add your first delivery address to make checkout faster.</p>
+            <button
+              type="button"
+              className="addresses-add-btn"
+              onClick={() => setModal({ open: true, address: null })}
+            >
+              + Add your first address
+            </button>
+          </div>
+        )}
+
+        {!loading && addresses.length > 0 && (
+          <div className="addr-grid">
+            {addresses.map((a) => (
+              <article key={a._id} className="addr-card addr-card-static">
+                <div className="address-card-top">
+                  <div className="address-type-icon">
+                    {a.label === "Work" ? "▤" : "⌂"}
+                  </div>
+
+                  <div className="address-badges">
+                    <span className="addr-tag">{a.label || "Other"}</span>
+                    {a.isDefault && (
+                      <span className="addr-tag addr-tag-default">
+                        Default
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="addr-body">
+                  <strong className="address-recipient">{a.fullName}</strong>
+
+                  <p>
+                    {a.line1}
+                    {a.line2 ? `, ${a.line2}` : ""}
+                  </p>
+
+                  <p>{a.city}, {a.state} - {a.pincode}</p>
+
+                  <p className="address-phone">Phone: {a.phone}</p>
+                </div>
+
+                <div className="addr-actions">
+                  <button
+                    type="button"
+                    className="addr-link"
+                    onClick={() => setModal({ open: true, address: a })}
+                  >
+                    Edit
+                  </button>
+
+                  {!a.isDefault && (
+                    <button
+                      type="button"
+                      className="addr-link"
+                      onClick={() => makeDefault(a._id)}
+                    >
+                      Set as default
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    className="addr-link addr-link-danger"
+                    onClick={() => handleDelete(a._id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
 
       <AddressModal
@@ -112,6 +189,6 @@ export default function MyAddresses() {
         onClose={closeModal}
         onSaved={handleSaved}
       />
-    </div>
+    </main>
   );
 }
