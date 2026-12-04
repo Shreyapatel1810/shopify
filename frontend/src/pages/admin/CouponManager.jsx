@@ -1,8 +1,9 @@
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import API_URL, { authHeader } from "../../utils/api";
 import ConfirmModal from "./ConfirmModal";
-import "./ProductList.css";      // shared toolbar, card and icon buttons
+import "./ProductList.css";
 import "./AdminTables.css";
 import "./CouponManager.css";
 
@@ -14,7 +15,7 @@ const EMPTY = {
   maxDiscount: "",
   usageLimit: "",
   perUserLimit: "",
-  startsAt: "",     // NEW
+  startsAt: "",
   expiresAt: "",
   description: "",
   active: true,
@@ -23,12 +24,18 @@ const EMPTY = {
 const fmt = (n) => Number(n || 0).toLocaleString("en-IN");
 
 const shortDate = (iso) =>
-  new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  new Date(iso).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 
-const dayStart = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate());
-const daysFromToday = (d) => Math.round((dayStart(d) - dayStart(new Date())) / 86400000);
+const dayStart = (x) =>
+  new Date(x.getFullYear(), x.getMonth(), x.getDate());
 
-// ISO date from the server -> "YYYY-MM-DD" for the date input (local time)
+const daysFromToday = (d) =>
+  Math.round((dayStart(d) - dayStart(new Date())) / 86400000);
+
 const toInputDate = (iso) => {
   if (!iso) return "";
   const d = new Date(iso);
@@ -36,7 +43,6 @@ const toInputDate = (iso) => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 };
 
-// used by the on/off switch, so toggling never wipes the dates
 const toBody = (c) => ({
   type: c.type,
   value: c.value,
@@ -44,7 +50,7 @@ const toBody = (c) => ({
   maxDiscount: c.maxDiscount,
   usageLimit: c.usageLimit,
   perUserLimit: c.perUserLimit,
-  startsAt: c.startsAt,       // NEW
+  startsAt: c.startsAt,
   expiresAt: c.expiresAt,
   description: c.description,
   active: c.active,
@@ -52,21 +58,27 @@ const toBody = (c) => ({
 
 const statusOf = (c) => {
   const now = new Date();
+
   if (!c.active) return { label: "Inactive", cls: "off" };
-  if (c.expiresAt && new Date(c.expiresAt) < now) return { label: "Expired", cls: "bad" };
-  if (c.startsAt && new Date(c.startsAt) > now) return { label: "Scheduled", cls: "info" };   // NEW
-  if (c.usageLimit > 0 && c.usedCount >= c.usageLimit) return { label: "Used up", cls: "warn" };
+  if (c.expiresAt && new Date(c.expiresAt) < now)
+    return { label: "Expired", cls: "bad" };
+  if (c.startsAt && new Date(c.startsAt) > now)
+    return { label: "Scheduled", cls: "info" };
+  if (c.usageLimit > 0 && c.usedCount >= c.usageLimit)
+    return { label: "Used up", cls: "warn" };
+
   return { label: "Active", cls: "ok" };
 };
 
-// NEW: the date range text plus a short hint under it
 const validityInfo = (c) => {
   const now = new Date();
   const start = c.startsAt ? new Date(c.startsAt) : null;
   const end = c.expiresAt ? new Date(c.expiresAt) : null;
 
   let text;
-  if (start && end) text = `${shortDate(c.startsAt)} → ${shortDate(c.expiresAt)}`;
+
+  if (start && end)
+    text = `${shortDate(c.startsAt)} → ${shortDate(c.expiresAt)}`;
   else if (start) text = `From ${shortDate(c.startsAt)}`;
   else if (end) text = `Until ${shortDate(c.expiresAt)}`;
   else text = "Always valid";
@@ -76,7 +88,12 @@ const validityInfo = (c) => {
 
   if (start && start > now) {
     const d = daysFromToday(start);
-    hint = d <= 0 ? "Starts today" : d === 1 ? "Starts tomorrow" : `Starts in ${d} days`;
+    hint =
+      d <= 0
+        ? "Starts today"
+        : d === 1
+          ? "Starts tomorrow"
+          : `Starts in ${d} days`;
     cls = "info";
   } else if (end) {
     if (end < now) {
@@ -84,6 +101,7 @@ const validityInfo = (c) => {
       cls = "bad";
     } else {
       const d = daysFromToday(end);
+
       if (d === 0) {
         hint = "Ends today";
         cls = "warn";
@@ -102,7 +120,7 @@ const CouponManager = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [show, setShow] = useState(false);
-  const [editing, setEditing] = useState(null); // the coupon being edited, or null for a new one
+  const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
@@ -111,14 +129,20 @@ const CouponManager = () => {
     try {
       const res = await fetch(`${API_URL}${url}`, {
         method,
-        headers: { "Content-Type": "application/json", ...authHeader() },
+        headers: {
+          "Content-Type": "application/json",
+          ...authHeader(),
+        },
         body: body ? JSON.stringify(body) : undefined,
       });
+
       const data = await res.json();
+
       if (!data.success) {
         toast.error(data.message || "Something went wrong");
         return null;
       }
+
       return data;
     } catch {
       toast.error("Server connection failed");
@@ -128,10 +152,17 @@ const CouponManager = () => {
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch(`${API_URL}/coupons/admin`, { headers: authHeader() });
+      const res = await fetch(`${API_URL}/coupons/admin`, {
+        headers: authHeader(),
+      });
+
       const data = await res.json();
-      if (data.success) setCoupons(data.coupons);
-      else toast.error(data.message || "Could not load coupons");
+
+      if (data.success) {
+        setCoupons(data.coupons);
+      } else {
+        toast.error(data.message || "Could not load coupons");
+      }
     } catch {
       toast.error("Server connection failed");
     } finally {
@@ -151,8 +182,13 @@ const CouponManager = () => {
 
   useEffect(() => {
     if (!show) return;
-    const onKey = (e) => e.key === "Escape" && closeModal();
+
+    const onKey = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+
     window.addEventListener("keydown", onKey);
+
     return () => window.removeEventListener("keydown", onKey);
   }, [show]);
 
@@ -164,6 +200,7 @@ const CouponManager = () => {
 
   const openEdit = (c) => {
     setEditing(c);
+
     setForm({
       code: c.code,
       type: c.type,
@@ -172,54 +209,77 @@ const CouponManager = () => {
       maxDiscount: c.maxDiscount || "",
       usageLimit: c.usageLimit || "",
       perUserLimit: c.perUserLimit || "",
-      startsAt: toInputDate(c.startsAt),     // NEW
+      startsAt: toInputDate(c.startsAt),
       expiresAt: toInputDate(c.expiresAt),
       description: c.description || "",
       active: c.active,
     });
+
     setShow(true);
   };
 
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const set = (key) => (e) =>
+    setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const value = Number(form.value);
-    if (!editing && !form.code.trim()) return toast.error("Enter a code");
-    if (!value || value <= 0) return toast.error("Discount value must be greater than 0");
-    if (form.type === "percent" && value > 100) {
+
+    if (!editing && !form.code.trim())
+      return toast.error("Enter a code");
+
+    if (!value || value <= 0)
+      return toast.error("Discount value must be greater than 0");
+
+    if (form.type === "percent" && value > 100)
       return toast.error("Percent cannot be more than 100");
-    }
-    // NEW: the dates must be in order
-    if (form.startsAt && form.expiresAt && form.startsAt > form.expiresAt) {
-      return toast.error("Last date must be on or after the start date");
+
+    if (
+      form.startsAt &&
+      form.expiresAt &&
+      form.startsAt > form.expiresAt
+    ) {
+      return toast.error(
+        "Last date must be on or after the start date"
+      );
     }
 
     const body = {
       type: form.type,
       value,
       minOrder: Number(form.minOrder || 0),
-      maxDiscount: form.type === "percent" ? Number(form.maxDiscount || 0) : 0,
+      maxDiscount:
+        form.type === "percent"
+          ? Number(form.maxDiscount || 0)
+          : 0,
       usageLimit: Number(form.usageLimit || 0),
       perUserLimit: Number(form.perUserLimit || 0),
-      // valid from the START of the first day...
+
       startsAt: form.startsAt
         ? new Date(`${form.startsAt}T00:00:00`).toISOString()
         : null,
-      // ...to the END of the last day
+
       expiresAt: form.expiresAt
         ? new Date(`${form.expiresAt}T23:59:59`).toISOString()
         : null,
+
       description: form.description.trim(),
       active: form.active,
     };
+
     if (!editing) body.code = form.code.trim();
 
     setSaving(true);
+
     const data = editing
-      ? await request(`/coupons/admin/${editing._id}`, "PUT", body)
+      ? await request(
+          `/coupons/admin/${editing._id}`,
+          "PUT",
+          body
+        )
       : await request("/coupons/admin", "POST", body);
+
     setSaving(false);
 
     if (data) {
@@ -229,14 +289,20 @@ const CouponManager = () => {
     }
   };
 
-  // on/off switch in the table
   const toggleActive = async (c) => {
-    const data = await request(`/coupons/admin/${c._id}`, "PUT", {
-      ...toBody(c),
-      active: !c.active,
-    });
+    const data = await request(
+      `/coupons/admin/${c._id}`,
+      "PUT",
+      {
+        ...toBody(c),
+        active: !c.active,
+      }
+    );
+
     if (data) {
-      toast.success(c.active ? "Coupon turned off" : "Coupon turned on");
+      toast.success(
+        c.active ? "Coupon turned off" : "Coupon turned on"
+      );
       load();
     }
   };
@@ -252,6 +318,7 @@ const CouponManager = () => {
 
   const handleDelete = async (id) => {
     if (!id) return;
+
     try {
       if (await request(`/coupons/admin/${id}`, "DELETE")) {
         toast.success("Coupon deleted");
@@ -264,7 +331,9 @@ const CouponManager = () => {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
+
     if (!q) return coupons;
+
     return coupons.filter(
       (c) =>
         c.code.toLowerCase().includes(q) ||
@@ -272,19 +341,30 @@ const CouponManager = () => {
     );
   }, [coupons, search]);
 
-  const activeCount = coupons.filter((c) => statusOf(c).cls === "ok").length;
+  const activeCount = coupons.filter(
+    (c) => statusOf(c).cls === "ok"
+  ).length;
 
   return (
     <>
-      {/* toolbar */}
-      <div className="pl-toolbar">
+      {/* Toolbar */}
+      <div className="pl-toolbar cp-toolbar">
         <div className="pl-search">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            aria-hidden="true"
+          >
             <path
               d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16zM21 21l-4.3-4.3"
-              fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
             />
           </svg>
+
           <input
             type="search"
             placeholder="Search code or description"
@@ -294,15 +374,21 @@ const CouponManager = () => {
         </div>
 
         <p className="tb-summary">
-          {coupons.length} {coupons.length === 1 ? "coupon" : "coupons"} · {activeCount} active
+          {coupons.length}{" "}
+          {coupons.length === 1 ? "coupon" : "coupons"} ·{" "}
+          {activeCount} active
         </p>
 
-        <button type="button" className="admin-btn admin-btn-edit pl-add cp-add" onClick={openNew}>
+        <button
+          type="button"
+          className="admin-btn admin-btn-edit pl-add cp-add"
+          onClick={openNew}
+        >
           + Add coupon
         </button>
       </div>
 
-      {/* table */}
+      {/* Coupon table */}
       <div className="pl-card">
         <div className="admin-table-wrap pl-wrap">
           <table className="admin-table pl-table">
@@ -317,16 +403,24 @@ const CouponManager = () => {
                 <th className="pl-th-end">Actions</th>
               </tr>
             </thead>
+
             <tbody>
               {filtered.map((c) => {
                 const st = statusOf(c);
                 const val = validityInfo(c);
+
                 const pct =
-                  c.usageLimit > 0 ? Math.min(100, Math.round((c.usedCount / c.usageLimit) * 100)) : 0;
+                  c.usageLimit > 0
+                    ? Math.min(
+                        100,
+                        Math.round(
+                          (c.usedCount / c.usageLimit) * 100
+                        )
+                      )
+                    : 0;
 
                 return (
                   <tr key={c._id}>
-                    {/* code */}
                     <td>
                       <div className="cp-code-cell">
                         <button
@@ -336,68 +430,105 @@ const CouponManager = () => {
                           onClick={() => copyCode(c.code)}
                         >
                           {c.code}
-                          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="13"
+                            height="13"
+                            aria-hidden="true"
+                          >
                             <path
                               d="M9 9h10v10H9zM5 15V5h10"
-                              fill="none" stroke="currentColor" strokeWidth="1.8"
-                              strokeLinecap="round" strokeLinejoin="round"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
                             />
                           </svg>
                         </button>
-                        {c.description && <small>{c.description}</small>}
+
+                        {c.description && (
+                          <small>{c.description}</small>
+                        )}
                       </div>
                     </td>
 
-                    {/* discount */}
                     <td>
                       <div className="cp-stack">
                         <strong>
-                          {c.type === "percent" ? `${c.value}% off` : `₹${fmt(c.value)} off`}
+                          {c.type === "percent"
+                            ? `${c.value}% off`
+                            : `₹${fmt(c.value)} off`}
                         </strong>
+
                         <small>
-                          {c.minOrder > 0 ? `Min ₹${fmt(c.minOrder)}` : "No minimum"}
-                          {c.type === "percent" && c.maxDiscount > 0
+                          {c.minOrder > 0
+                            ? `Min ₹${fmt(c.minOrder)}`
+                            : "No minimum"}
+
+                          {c.type === "percent" &&
+                          c.maxDiscount > 0
                             ? ` · up to ₹${fmt(c.maxDiscount)}`
                             : ""}
                         </small>
                       </div>
                     </td>
 
-                    {/* usage */}
                     <td>
                       <div className="cp-usage">
                         <span>
                           <strong>{c.usedCount}</strong>
-                          {c.usageLimit > 0 ? ` / ${c.usageLimit} used` : " used · unlimited"}
+                          {c.usageLimit > 0
+                            ? ` / ${c.usageLimit} used`
+                            : " used · unlimited"}
                         </span>
+
                         {c.usageLimit > 0 && (
                           <div className="cp-bar">
-                            <i className={pct >= 100 ? "full" : ""} style={{ width: `${pct}%` }} />
+                            <i
+                              className={pct >= 100 ? "full" : ""}
+                              style={{ width: `${pct}%` }}
+                            />
                           </div>
                         )}
                       </div>
                     </td>
 
-                    {/* valid from / until */}
                     <td>
                       <div className="cp-stack">
-                        <span className="od-muted">{val.text}</span>
-                        {val.hint && <small className={`cp-hint cp-hint-${val.cls}`}>{val.hint}</small>}
+                        <span className="od-muted">
+                          {val.text}
+                        </span>
+
+                        {val.hint && (
+                          <small
+                            className={`cp-hint cp-hint-${val.cls}`}
+                          >
+                            {val.hint}
+                          </small>
+                        )}
                       </div>
                     </td>
 
-                    {/* status */}
                     <td>
-                      <span className={`cp-badge cp-badge-${st.cls}`}>{st.label}</span>
+                      <span
+                        className={`cp-badge cp-badge-${st.cls}`}
+                      >
+                        {st.label}
+                      </span>
                     </td>
 
-                    {/* switch */}
                     <td>
                       <button
                         type="button"
                         role="switch"
                         aria-checked={c.active}
-                        aria-label={c.active ? `Turn off ${c.code}` : `Turn on ${c.code}`}
+                        aria-label={
+                          c.active
+                            ? `Turn off ${c.code}`
+                            : `Turn on ${c.code}`
+                        }
                         className={`cp-switch ${c.active ? "on" : ""}`}
                         onClick={() => toggleActive(c)}
                       >
@@ -405,7 +536,6 @@ const CouponManager = () => {
                       </button>
                     </td>
 
-                    {/* actions */}
                     <td>
                       <div className="pl-actions">
                         <button
@@ -415,14 +545,23 @@ const CouponManager = () => {
                           aria-label={`Edit ${c.code}`}
                           onClick={() => openEdit(c)}
                         >
-                          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="16"
+                            height="16"
+                            aria-hidden="true"
+                          >
                             <path
                               d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"
-                              fill="none" stroke="currentColor" strokeWidth="1.8"
-                              strokeLinecap="round" strokeLinejoin="round"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
                             />
                           </svg>
                         </button>
+
                         <button
                           type="button"
                           className="pl-icon-btn pl-icon-del"
@@ -430,11 +569,19 @@ const CouponManager = () => {
                           aria-label={`Delete ${c.code}`}
                           onClick={() => setDeleteId(c._id)}
                         >
-                          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="16"
+                            height="16"
+                            aria-hidden="true"
+                          >
                             <path
                               d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"
-                              fill="none" stroke="currentColor" strokeWidth="1.8"
-                              strokeLinecap="round" strokeLinejoin="round"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
                             />
                           </svg>
                         </button>
@@ -446,58 +593,105 @@ const CouponManager = () => {
             </tbody>
           </table>
 
-          {loading && <p className="admin-empty">Loading coupons...</p>}
+          {loading && (
+            <p className="admin-empty">Loading coupons...</p>
+          )}
+
           {!loading && coupons.length === 0 && (
-            <p className="admin-empty">No coupons yet. Add your first one.</p>
+            <p className="admin-empty">
+              No coupons yet. Add your first one.
+            </p>
           )}
-          {!loading && coupons.length > 0 && filtered.length === 0 && (
-            <p className="admin-empty">No coupons match your search.</p>
-          )}
+
+          {!loading &&
+            coupons.length > 0 &&
+            filtered.length === 0 && (
+              <p className="admin-empty">
+                No coupons match your search.
+              </p>
+            )}
         </div>
       </div>
 
-      {/* add / edit popup */}
+      {/* Add / Edit Coupon Modal */}
       {show && (
-        <div className="modal-overlay" onClick={closeModal}>
+        <div
+          className="modal-overlay cp-modal-overlay"
+          onClick={closeModal}
+        >
           <div
-            className="modal-box"
+            className="modal-box cp-modal"
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
-            <button type="button" className="modal-close" aria-label="Close" onClick={closeModal}>
+            <button
+              type="button"
+              className="modal-close"
+              aria-label="Close"
+              onClick={closeModal}
+            >
               ×
             </button>
-            <h2>{editing ? `Edit ${editing.code}` : "Add coupon"}</h2>
 
-            <form className="admin-form" onSubmit={handleSubmit} noValidate>
+            <h2>
+              {editing ? `Edit ${editing.code}` : "Add coupon"}
+            </h2>
+
+            <form
+              className="admin-form cp-form"
+              onSubmit={handleSubmit}
+              noValidate
+            >
               <label>Code*</label>
+
               <input
                 value={form.code}
-                onChange={(e) => setForm((f) => ({ ...f, code: e.target.value.toUpperCase() }))}
+                onChange={(e) =>
+                  setForm((f) => ({
+                    ...f,
+                    code: e.target.value.toUpperCase(),
+                  }))
+                }
                 placeholder="e.g. SAVE10"
                 maxLength={20}
                 disabled={!!editing}
                 autoFocus={!editing}
               />
-              {editing && <small>The code can't be changed after it is created.</small>}
+
+              {editing && (
+                <small>
+                  The code can't be changed after it is created.
+                </small>
+              )}
 
               <div className="row">
                 <div>
                   <label>Type*</label>
-                  <select value={form.type} onChange={set("type")}>
+                  <select
+                    value={form.type}
+                    onChange={set("type")}
+                  >
                     <option value="percent">Percent (%)</option>
                     <option value="flat">Flat amount (₹)</option>
                   </select>
                 </div>
+
                 <div>
-                  <label>{form.type === "percent" ? "Percent off*" : "Amount off (₹)"}</label>
+                  <label>
+                    {form.type === "percent"
+                      ? "Percent off*"
+                      : "Amount off (₹)"}
+                  </label>
+
                   <input
                     type="number"
                     min="0"
                     value={form.value}
                     onChange={set("value")}
-                    placeholder={form.type === "percent" ? "10" : "100"}
+                    placeholder={
+                      form.type === "percent" ? "10" : "100"
+                    }
                   />
                 </div>
               </div>
@@ -513,6 +707,7 @@ const CouponManager = () => {
                     placeholder="0 = none"
                   />
                 </div>
+
                 {form.type === "percent" && (
                   <div>
                     <label>Max discount (₹)</label>
@@ -538,6 +733,7 @@ const CouponManager = () => {
                     placeholder="0 = unlimited"
                   />
                 </div>
+
                 <div>
                   <label>Uses per customer</label>
                   <input
@@ -550,7 +746,6 @@ const CouponManager = () => {
                 </div>
               </div>
 
-              {/* NEW: start date and last date */}
               <div className="row">
                 <div>
                   <label>Start date</label>
@@ -561,6 +756,7 @@ const CouponManager = () => {
                     max={form.expiresAt || undefined}
                   />
                 </div>
+
                 <div>
                   <label>Last date</label>
                   <input
@@ -571,12 +767,14 @@ const CouponManager = () => {
                   />
                 </div>
               </div>
+
               <small>
-                Works from the start of the first day to the end of the last day.
-                Leave a date empty for no limit.
+                Works from the start of the first day to the end of
+                the last day. Leave a date empty for no limit.
               </small>
 
               <label>Description (shown to the customer)</label>
+
               <input
                 value={form.description}
                 onChange={set("description")}
@@ -588,16 +786,30 @@ const CouponManager = () => {
                 <input
                   type="checkbox"
                   checked={form.active}
-                  onChange={(e) => setForm((f) => ({ ...f, active: e.target.checked }))}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      active: e.target.checked,
+                    }))
+                  }
                 />
-                Active
+                <span>Active</span>
               </label>
 
-              <div className="admin-actions" style={{ marginTop: 12 }}>
+              <div className="admin-actions cp-form-actions">
                 <button type="submit" disabled={saving}>
-                  {saving ? "Saving..." : editing ? "Save changes" : "Create coupon"}
+                  {saving
+                    ? "Saving..."
+                    : editing
+                      ? "Save changes"
+                      : "Create coupon"}
                 </button>
-                <button type="button" className="admin-form-cancel" onClick={closeModal}>
+
+                <button
+                  type="button"
+                  className="admin-form-cancel"
+                  onClick={closeModal}
+                >
                   Cancel
                 </button>
               </div>
