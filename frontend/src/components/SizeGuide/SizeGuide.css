@@ -1,11 +1,4 @@
 
-/* =========================================
-   SIZE GUIDE — PREMIUM STORE THEME
-   Ivory / Charcoal / Champagne Gold
-========================================= */
-
-/* ---------- Trigger Button ---------- */
-
 .sg-link {
   display: inline-flex;
   align-items: center;
@@ -30,9 +23,6 @@
   line-height: 1;
 }
 
-/* =========================================
-   FULL SCREEN MODAL OVERLAY
-========================================= */
 
 .sg-overlay {
   position: fixed !important;
@@ -56,10 +46,6 @@
 
   animation: sg-fade 0.25s ease;
 }
-
-/* =========================================
-   MODAL BOX
-========================================= */
 
 .sg-box {
   position: relative;
@@ -86,7 +72,6 @@
   animation: sg-pop 0.3s ease;
 }
 
-/* ---------- Close Button ---------- */
 
 .sg-close {
   position: absolute;
@@ -123,10 +108,6 @@
   color: #fff;
 }
 
-/* =========================================
-   HEADING
-========================================= */
-
 .sg-heading {
   padding-bottom: 23px;
   border-bottom: 1px solid #e6e1d9;
@@ -162,9 +143,6 @@
   letter-spacing: 0.03em;
 }
 
-/* =========================================
-   SIZE TABLE
-========================================= */
 
 .sg-table-wrap {
   width: 100%;
@@ -229,7 +207,6 @@
   background: #f1eee8;
 }
 
-/* Selected size */
 
 .sg-table tr.on td {
   background: #e9e1d5;
@@ -241,9 +218,6 @@
   box-shadow: inset 3px 0 #9a8064;
 }
 
-/* =========================================
-   MEASUREMENT TIPS
-========================================= */
 
 .sg-tips {
   margin-top: 25px;
@@ -290,9 +264,6 @@
   padding-left: 2px;
 }
 
-/* =========================================
-   FOOTER NOTE
-========================================= */
 
 .sg-footer-note {
   margin: 20px 0 0;
@@ -304,9 +275,6 @@
   text-align: center;
 }
 
-/* =========================================
-   ANIMATIONS
-========================================= */
 
 @keyframes sg-fade {
   from {
@@ -330,10 +298,6 @@
   }
 }
 
-/* =========================================
-   TABLET
-========================================= */
-
 @media (max-width: 768px) {
   .sg-box {
     width: min(540px, 100%);
@@ -345,9 +309,6 @@
   }
 }
 
-/* =========================================
-   MOBILE
-========================================= */
 
 @media (max-width: 600px) {
   .sg-overlay {
@@ -410,7 +371,6 @@
   }
 }
 
-/* Smaller phones */
 
 @media (max-width: 380px) {
   .sg-box {
@@ -426,10 +386,6 @@
     min-width: 340px;
   }
 }
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .sg-overlay,

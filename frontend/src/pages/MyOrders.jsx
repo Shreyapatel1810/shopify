@@ -5,6 +5,8 @@ import "./Checkout.css";
 import API_URL from "../utils/api";
 import { toSrc } from "../utils/imageUtils";
 import useLiveOrders from "../hooks/useLiveOrders";
+// Adjust this path to wherever you saved generateInvoice.js
+import { generateInvoice } from "../components/Invoice/generateInvoice";
 
 const STEPS = ["Placed", "In Progress", "Shipped", "Delivered"];
 const STEP_LABEL = {
@@ -169,6 +171,17 @@ export default function MyOrders() {
     }
   };
 
+  // Download a PDF invoice for one order
+  const handleInvoice = (order) => {
+    try {
+      generateInvoice(order);
+      toast.success("Invoice downloaded");
+    } catch (error) {
+      console.error("Invoice error:", error);
+      toast.error("Could not generate invoice");
+    }
+  };
+
   if (loading) {
     return (
       <div className="checkout container checkout-empty">
@@ -201,6 +214,10 @@ export default function MyOrders() {
 
         const cancelled = order.status === "Cancelled";
         const stepIndex = STEPS.indexOf(order.status);
+
+        // Show the invoice button for every order except cancelled ones.
+        // To allow it only after delivery, use: order.status === "Delivered"
+        const canDownloadInvoice = !cancelled;
 
         return (
           <div key={order._id} className="order-card">
@@ -361,6 +378,16 @@ export default function MyOrders() {
               </div>
             )}
             <div className="order-card-foot">
+              {canDownloadInvoice && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => handleInvoice(order)}
+                >
+                  Download Invoice
+                </button>
+              )}
+
               {order.status === "Placed" && (
                 <button
                   type="button"
